@@ -1,0 +1,44 @@
+{
+ "number": 109,
+ "nameArabic": "الكافرون",
+ "nameEnglish": "Al-Kafirun",
+ "meaning": "The Disbelievers",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ",
+   "transliteration": "Qul ya ayyuha alkafiroona",
+   "translation": "Say, \"O disbelievers"
+  },
+  {
+   "number": 2,
+   "arabic": "لَآ أَعۡبُدُ مَا تَعۡبُدُونَ",
+   "transliteration": "La aAAbudu ma taAAbudoona",
+   "translation": "I do not worship what you worship"
+  },
+  {
+   "number": 3,
+   "arabic": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+   "transliteration": "Wala antum AAabidoona ma aAAbudu",
+   "translation": "Nor are you worshippers of what I worship"
+  },
+  {
+   "number": 4,
+   "arabic": "وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ",
+   "transliteration": "Wala ana AAabidun ma AAabadtum",
+   "translation": "Nor will I be a worshipper of what you worship"
+  },
+  {
+   "number": 5,
+   "arabic": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+   "transliteration": "Wala antum AAabidoona ma aAAbudu",
+   "translation": "Nor will you be worshippers of what I worship"
+  },
+  {
+   "number": 6,
+   "arabic": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+   "transliteration": "Lakum deenukum waliya deeni",
+   "translation": "For you is your religion, and for me is my religion"
+  }
+ ]
+}

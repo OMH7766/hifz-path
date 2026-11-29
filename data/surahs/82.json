@@ -1,0 +1,122 @@
+{
+ "number": 82,
+ "nameArabic": "الإنفطار",
+ "nameEnglish": "Al-Infitar",
+ "meaning": "The Cleaving",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "إِذَا ٱلسَّمَآءُ ٱنفَطَرَتۡ",
+   "transliteration": "Itha alssamao infatarat",
+   "translation": "When the sky breaks apart"
+  },
+  {
+   "number": 2,
+   "arabic": "وَإِذَا ٱلۡكَوَاكِبُ ٱنتَثَرَتۡ",
+   "transliteration": "Waitha alkawakibu intatharat",
+   "translation": "And when the stars fall, scattering"
+  },
+  {
+   "number": 3,
+   "arabic": "وَإِذَا ٱلۡبِحَارُ فُجِّرَتۡ",
+   "transliteration": "Waitha albiharu fujjirat",
+   "translation": "And when the seas are erupted"
+  },
+  {
+   "number": 4,
+   "arabic": "وَإِذَا ٱلۡقُبُورُ بُعۡثِرَتۡ",
+   "transliteration": "Waitha alqubooru buAAthirat",
+   "translation": "And when the [contents of] graves are scattered"
+  },
+  {
+   "number": 5,
+   "arabic": "عَلِمَتۡ نَفۡسٞ مَّا قَدَّمَتۡ وَأَخَّرَتۡ",
+   "transliteration": "AAalimat nafsun ma qaddamat waakhkharat",
+   "translation": "A soul will [then] know what it has put forth and kept back"
+  },
+  {
+   "number": 6,
+   "arabic": "يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلۡكَرِيمِ",
+   "transliteration": "Ya ayyuha alinsanu ma gharraka birabbika alkareemi",
+   "translation": "O mankind, what has deceived you concerning your Lord, the Generous"
+  },
+  {
+   "number": 7,
+   "arabic": "ٱلَّذِي خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ",
+   "transliteration": "Allathee khalaqaka fasawwaka faAAadalaka",
+   "translation": "Who created you, proportioned you, and balanced you"
+  },
+  {
+   "number": 8,
+   "arabic": "فِيٓ أَيِّ صُورَةٖ مَّا شَآءَ رَكَّبَكَ",
+   "transliteration": "Fee ayyi sooratin ma shaa rakkabaka",
+   "translation": "In whatever form He willed has He assembled you"
+  },
+  {
+   "number": 9,
+   "arabic": "كَلَّا بَلۡ تُكَذِّبُونَ بِٱلدِّينِ",
+   "transliteration": "Kalla bal tukaththiboona bialddeeni",
+   "translation": "No! But you deny the Recompense"
+  },
+  {
+   "number": 10,
+   "arabic": "وَإِنَّ عَلَيۡكُمۡ لَحَٰفِظِينَ",
+   "transliteration": "Wainna AAalaykum lahafitheena",
+   "translation": "And indeed, [appointed] over you are keepers"
+  },
+  {
+   "number": 11,
+   "arabic": "كِرَامٗا كَٰتِبِينَ",
+   "transliteration": "Kiraman katibeena",
+   "translation": "Noble and recording"
+  },
+  {
+   "number": 12,
+   "arabic": "يَعۡلَمُونَ مَا تَفۡعَلُونَ",
+   "transliteration": "YaAAlamoona ma tafAAaloona",
+   "translation": "They know whatever you do"
+  },
+  {
+   "number": 13,
+   "arabic": "إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٖ",
+   "transliteration": "Inna alabrara lafee naAAeemin",
+   "translation": "Indeed, the righteous will be in pleasure"
+  },
+  {
+   "number": 14,
+   "arabic": "وَإِنَّ ٱلۡفُجَّارَ لَفِي جَحِيمٖ",
+   "transliteration": "Wainna alfujjara lafee jaheemin",
+   "translation": "And indeed, the wicked will be in Hellfire"
+  },
+  {
+   "number": 15,
+   "arabic": "يَصۡلَوۡنَهَا يَوۡمَ ٱلدِّينِ",
+   "transliteration": "Yaslawnaha yawma alddeeni",
+   "translation": "They will [enter to] burn therein on the Day of Recompense"
+  },
+  {
+   "number": 16,
+   "arabic": "وَمَا هُمۡ عَنۡهَا بِغَآئِبِينَ",
+   "transliteration": "Wama hum AAanha bighaibeena",
+   "translation": "And never therefrom will they be absent"
+  },
+  {
+   "number": 17,
+   "arabic": "وَمَآ أَدۡرَىٰكَ مَا يَوۡمُ ٱلدِّينِ",
+   "transliteration": "Wama adraka ma yawmu alddeeni",
+   "translation": "And what can make you know what is the Day of Recompense"
+  },
+  {
+   "number": 18,
+   "arabic": "ثُمَّ مَآ أَدۡرَىٰكَ مَا يَوۡمُ ٱلدِّينِ",
+   "transliteration": "Thumma ma adraka ma yawmu alddeeni",
+   "translation": "Then, what can make you know what is the Day of Recompense"
+  },
+  {
+   "number": 19,
+   "arabic": "يَوۡمَ لَا تَمۡلِكُ نَفۡسٞ لِّنَفۡسٖ شَيۡـٔٗاۖ وَٱلۡأَمۡرُ يَوۡمَئِذٖ لِّلَّهِ",
+   "transliteration": "Yawma la tamliku nafsun linafsin shayan waalamru yawmaithin lillahi",
+   "translation": "It is the Day when a soul will not possess for another soul [power to do] a thing; and the command, that Day, is [entirely] with Allah"
+  }
+ ]
+}

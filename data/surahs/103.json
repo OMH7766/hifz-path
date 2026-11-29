@@ -1,0 +1,26 @@
+{
+ "number": 103,
+ "nameArabic": "العصر",
+ "nameEnglish": "Al-'Asr",
+ "meaning": "The Declining Day",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "وَٱلۡعَصۡرِ",
+   "transliteration": "WaalAAasri",
+   "translation": "By time"
+  },
+  {
+   "number": 2,
+   "arabic": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
+   "transliteration": "Inna alinsana lafee khusrin",
+   "translation": "Indeed, mankind is in loss"
+  },
+  {
+   "number": 3,
+   "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ",
+   "transliteration": "Illa allatheena amanoo waAAamiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri",
+   "translation": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience"
+  }
+ ]
+}

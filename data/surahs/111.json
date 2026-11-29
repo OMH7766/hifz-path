@@ -1,0 +1,38 @@
+{
+ "number": 111,
+ "nameArabic": "المسد",
+ "nameEnglish": "Al-Masad",
+ "meaning": "The Palm Fiber",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ",
+   "transliteration": "Tabbat yada abee lahabin watabba",
+   "translation": "May the hands of Abu Lahab be ruined, and ruined is he"
+  },
+  {
+   "number": 2,
+   "arabic": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
+   "transliteration": "Ma aghna AAanhu maluhu wama kasaba",
+   "translation": "His wealth will not avail him or that which he gained"
+  },
+  {
+   "number": 3,
+   "arabic": "سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ",
+   "transliteration": "Sayasla naran thata lahabin",
+   "translation": "He will [enter to] burn in a Fire of [blazing] flame"
+  },
+  {
+   "number": 4,
+   "arabic": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ",
+   "transliteration": "Waimraatuhu hammalata alhatabi",
+   "translation": "And his wife [as well] - the carrier of firewood"
+  },
+  {
+   "number": 5,
+   "arabic": "فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ",
+   "transliteration": "Fee jeediha hablun min masadin",
+   "translation": "Around her neck is a rope of [twisted] fiber"
+  }
+ ]
+}

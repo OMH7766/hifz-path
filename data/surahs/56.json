@@ -1,0 +1,584 @@
+{
+ "number": 56,
+ "nameArabic": "الواقعة",
+ "nameEnglish": "Al-Waqi'ah",
+ "meaning": "The Inevitable",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "إِذَا وَقَعَتِ ٱلۡوَاقِعَةُ",
+   "transliteration": "Itha waqaAAati alwaqiAAatu",
+   "translation": "When the Occurrence occurs"
+  },
+  {
+   "number": 2,
+   "arabic": "لَيۡسَ لِوَقۡعَتِهَا كَاذِبَةٌ",
+   "transliteration": "Laysa liwaqAAatiha kathibatun",
+   "translation": "There is, at its occurrence, no denial"
+  },
+  {
+   "number": 3,
+   "arabic": "خَافِضَةٞ رَّافِعَةٌ",
+   "transliteration": "Khafidatun rafiAAatun",
+   "translation": "It will bring down [some] and raise up [others]"
+  },
+  {
+   "number": 4,
+   "arabic": "إِذَا رُجَّتِ ٱلۡأَرۡضُ رَجّٗا",
+   "transliteration": "Itha rujjati alardu rajjan",
+   "translation": "When the earth is shaken with convulsion"
+  },
+  {
+   "number": 5,
+   "arabic": "وَبُسَّتِ ٱلۡجِبَالُ بَسّٗا",
+   "transliteration": "Wabussati aljibalu bassan",
+   "translation": "And the mountains are broken down, crumbling"
+  },
+  {
+   "number": 6,
+   "arabic": "فَكَانَتۡ هَبَآءٗ مُّنۢبَثّٗا",
+   "transliteration": "Fakanat habaan munbaththan",
+   "translation": "And become dust dispersing"
+  },
+  {
+   "number": 7,
+   "arabic": "وَكُنتُمۡ أَزۡوَٰجٗا ثَلَٰثَةٗ",
+   "transliteration": "Wakuntum azwajan thalathatan",
+   "translation": "And you become [of] three kinds"
+  },
+  {
+   "number": 8,
+   "arabic": "فَأَصۡحَٰبُ ٱلۡمَيۡمَنَةِ مَآ أَصۡحَٰبُ ٱلۡمَيۡمَنَةِ",
+   "transliteration": "Faashabu almaymanati ma ashabu almaymanati",
+   "translation": "Then the companions of the right - what are the companions of the right"
+  },
+  {
+   "number": 9,
+   "arabic": "وَأَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ مَآ أَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ",
+   "transliteration": "Waashabu almashamati ma ashabu almashamati",
+   "translation": "And the companions of the left - what are the companions of the left"
+  },
+  {
+   "number": 10,
+   "arabic": "وَٱلسَّـٰبِقُونَ ٱلسَّـٰبِقُونَ",
+   "transliteration": "Waalssabiqoona alssabiqoona",
+   "translation": "And the forerunners, the forerunners"
+  },
+  {
+   "number": 11,
+   "arabic": "أُوْلَـٰٓئِكَ ٱلۡمُقَرَّبُونَ",
+   "transliteration": "Olaika almuqarraboona",
+   "translation": "Those are the ones brought near [to Allah]"
+  },
+  {
+   "number": 12,
+   "arabic": "فِي جَنَّـٰتِ ٱلنَّعِيمِ",
+   "transliteration": "Fee jannati alnnaAAeemi",
+   "translation": "In the Gardens of Pleasure"
+  },
+  {
+   "number": 13,
+   "arabic": "ثُلَّةٞ مِّنَ ٱلۡأَوَّلِينَ",
+   "transliteration": "Thullatun mina alawwaleena",
+   "translation": "A [large] company of the former peoples"
+  },
+  {
+   "number": 14,
+   "arabic": "وَقَلِيلٞ مِّنَ ٱلۡأٓخِرِينَ",
+   "transliteration": "Waqaleelun mina alakhireena",
+   "translation": "And a few of the later peoples"
+  },
+  {
+   "number": 15,
+   "arabic": "عَلَىٰ سُرُرٖ مَّوۡضُونَةٖ",
+   "transliteration": "AAala sururin mawdoonatin",
+   "translation": "On thrones woven [with ornament]"
+  },
+  {
+   "number": 16,
+   "arabic": "مُّتَّكِـِٔينَ عَلَيۡهَا مُتَقَٰبِلِينَ",
+   "transliteration": "Muttakieena AAalayha mutaqabileena",
+   "translation": "Reclining on them, facing each other"
+  },
+  {
+   "number": 17,
+   "arabic": "يَطُوفُ عَلَيۡهِمۡ وِلۡدَٰنٞ مُّخَلَّدُونَ",
+   "transliteration": "Yatoofu AAalayhim wildanun mukhalladoona",
+   "translation": "There will circulate among them young boys made eternal"
+  },
+  {
+   "number": 18,
+   "arabic": "بِأَكۡوَابٖ وَأَبَارِيقَ وَكَأۡسٖ مِّن مَّعِينٖ",
+   "transliteration": "Biakwabin waabareeqa wakasin min maAAeenin",
+   "translation": "With vessels, pitchers and a cup [of wine] from a flowing spring"
+  },
+  {
+   "number": 19,
+   "arabic": "لَّا يُصَدَّعُونَ عَنۡهَا وَلَا يُنزِفُونَ",
+   "transliteration": "La yusaddaAAoona AAanha wala yunzifoona",
+   "translation": "No headache will they have therefrom, nor will they be intoxicated"
+  },
+  {
+   "number": 20,
+   "arabic": "وَفَٰكِهَةٖ مِّمَّا يَتَخَيَّرُونَ",
+   "transliteration": "Wafakihatin mimma yatakhayyaroona",
+   "translation": "And fruit of what they select"
+  },
+  {
+   "number": 21,
+   "arabic": "وَلَحۡمِ طَيۡرٖ مِّمَّا يَشۡتَهُونَ",
+   "transliteration": "Walahmi tayrin mimma yashtahoona",
+   "translation": "And the meat of fowl, from whatever they desire"
+  },
+  {
+   "number": 22,
+   "arabic": "وَحُورٌ عِينٞ",
+   "transliteration": "Wahoorun AAeenun",
+   "translation": "And [for them are] fair women with large, [beautiful] eyes"
+  },
+  {
+   "number": 23,
+   "arabic": "كَأَمۡثَٰلِ ٱللُّؤۡلُوِٕ ٱلۡمَكۡنُونِ",
+   "transliteration": "Kaamthali allului almaknooni",
+   "translation": "The likenesses of pearls well-protected"
+  },
+  {
+   "number": 24,
+   "arabic": "جَزَآءَۢ بِمَا كَانُواْ يَعۡمَلُونَ",
+   "transliteration": "Jazaan bima kanoo yaAAmaloona",
+   "translation": "As reward for what they used to do"
+  },
+  {
+   "number": 25,
+   "arabic": "لَا يَسۡمَعُونَ فِيهَا لَغۡوٗا وَلَا تَأۡثِيمًا",
+   "transliteration": "La yasmaAAoona feeha laghwan wala tatheeman",
+   "translation": "They will not hear therein ill speech or commission of sin"
+  },
+  {
+   "number": 26,
+   "arabic": "إِلَّا قِيلٗا سَلَٰمٗا سَلَٰمٗا",
+   "transliteration": "Illa qeelan salaman salaman",
+   "translation": "Only a saying: \"Peace, peace"
+  },
+  {
+   "number": 27,
+   "arabic": "وَأَصۡحَٰبُ ٱلۡيَمِينِ مَآ أَصۡحَٰبُ ٱلۡيَمِينِ",
+   "transliteration": "Waashabu alyameeni ma ashabu alyameeni",
+   "translation": "The companions of the right - what are the companions of the right"
+  },
+  {
+   "number": 28,
+   "arabic": "فِي سِدۡرٖ مَّخۡضُودٖ",
+   "transliteration": "Fee sidrin makhdoodin",
+   "translation": "[They will be] among lote trees with thorns removed"
+  },
+  {
+   "number": 29,
+   "arabic": "وَطَلۡحٖ مَّنضُودٖ",
+   "transliteration": "Watalhin mandoodin",
+   "translation": "And [banana] trees layered [with fruit]"
+  },
+  {
+   "number": 30,
+   "arabic": "وَظِلّٖ مَّمۡدُودٖ",
+   "transliteration": "Wathillin mamdoodin",
+   "translation": "And shade extended"
+  },
+  {
+   "number": 31,
+   "arabic": "وَمَآءٖ مَّسۡكُوبٖ",
+   "transliteration": "Wamain maskoobin",
+   "translation": "And water poured out"
+  },
+  {
+   "number": 32,
+   "arabic": "وَفَٰكِهَةٖ كَثِيرَةٖ",
+   "transliteration": "Wafakihatin katheeratin",
+   "translation": "And fruit, abundant [and varied]"
+  },
+  {
+   "number": 33,
+   "arabic": "لَّا مَقۡطُوعَةٖ وَلَا مَمۡنُوعَةٖ",
+   "transliteration": "La maqtooAAatin wala mamnooAAatin",
+   "translation": "Neither limited [to season] nor forbidden"
+  },
+  {
+   "number": 34,
+   "arabic": "وَفُرُشٖ مَّرۡفُوعَةٍ",
+   "transliteration": "Wafurushin marfooAAatin",
+   "translation": "And [upon] beds raised high"
+  },
+  {
+   "number": 35,
+   "arabic": "إِنَّآ أَنشَأۡنَٰهُنَّ إِنشَآءٗ",
+   "transliteration": "Inna anshanahunna inshaan",
+   "translation": "Indeed, We have produced the women of Paradise in a [new] creation"
+  },
+  {
+   "number": 36,
+   "arabic": "فَجَعَلۡنَٰهُنَّ أَبۡكَارًا",
+   "transliteration": "FajaAAalnahunna abkaran",
+   "translation": "And made them virgins"
+  },
+  {
+   "number": 37,
+   "arabic": "عُرُبًا أَتۡرَابٗا",
+   "transliteration": "AAuruban atraban",
+   "translation": "Devoted [to their husbands] and of equal age"
+  },
+  {
+   "number": 38,
+   "arabic": "لِّأَصۡحَٰبِ ٱلۡيَمِينِ",
+   "transliteration": "Liashabi alyameeni",
+   "translation": "For the companions of the right [who are]"
+  },
+  {
+   "number": 39,
+   "arabic": "ثُلَّةٞ مِّنَ ٱلۡأَوَّلِينَ",
+   "transliteration": "Thullatun mina alawwaleena",
+   "translation": "A company of the former peoples"
+  },
+  {
+   "number": 40,
+   "arabic": "وَثُلَّةٞ مِّنَ ٱلۡأٓخِرِينَ",
+   "transliteration": "Wathullatun mina alakhireena",
+   "translation": "And a company of the later peoples"
+  },
+  {
+   "number": 41,
+   "arabic": "وَأَصۡحَٰبُ ٱلشِّمَالِ مَآ أَصۡحَٰبُ ٱلشِّمَالِ",
+   "transliteration": "Waashabu alshshimali ma ashabu alshshimali",
+   "translation": "And the companions of the left - what are the companions of the left"
+  },
+  {
+   "number": 42,
+   "arabic": "فِي سَمُومٖ وَحَمِيمٖ",
+   "transliteration": "Fee samoomin wahameemin",
+   "translation": "[They will be] in scorching fire and scalding water"
+  },
+  {
+   "number": 43,
+   "arabic": "وَظِلّٖ مِّن يَحۡمُومٖ",
+   "transliteration": "Wathillin min yahmoomin",
+   "translation": "And a shade of black smoke"
+  },
+  {
+   "number": 44,
+   "arabic": "لَّا بَارِدٖ وَلَا كَرِيمٍ",
+   "transliteration": "La baridin wala kareemin",
+   "translation": "Neither cool nor beneficial"
+  },
+  {
+   "number": 45,
+   "arabic": "إِنَّهُمۡ كَانُواْ قَبۡلَ ذَٰلِكَ مُتۡرَفِينَ",
+   "transliteration": "Innahum kanoo qabla thalika mutrafeena",
+   "translation": "Indeed they were, before that, indulging in affluence"
+  },
+  {
+   "number": 46,
+   "arabic": "وَكَانُواْ يُصِرُّونَ عَلَى ٱلۡحِنثِ ٱلۡعَظِيمِ",
+   "transliteration": "Wakanoo yusirroona AAala alhinthi alAAatheemi",
+   "translation": "And they used to persist in the great violation"
+  },
+  {
+   "number": 47,
+   "arabic": "وَكَانُواْ يَقُولُونَ أَئِذَا مِتۡنَا وَكُنَّا تُرَابٗا وَعِظَٰمًا أَءِنَّا لَمَبۡعُوثُونَ",
+   "transliteration": "Wakanoo yaqooloona aitha mitna wakunna turaban waAAithaman ainna lamabAAoothoona",
+   "translation": "And they used to say, \"When we die and become dust and bones, are we indeed to be resurrected"
+  },
+  {
+   "number": 48,
+   "arabic": "أَوَءَابَآؤُنَا ٱلۡأَوَّلُونَ",
+   "transliteration": "Awa abaona alawwaloona",
+   "translation": "And our forefathers [as well]"
+  },
+  {
+   "number": 49,
+   "arabic": "قُلۡ إِنَّ ٱلۡأَوَّلِينَ وَٱلۡأٓخِرِينَ",
+   "transliteration": "Qul inna alawwaleena waalakhireena",
+   "translation": "Say, [O Muhammad], \"Indeed, the former and the later peoples"
+  },
+  {
+   "number": 50,
+   "arabic": "لَمَجۡمُوعُونَ إِلَىٰ مِيقَٰتِ يَوۡمٖ مَّعۡلُومٖ",
+   "transliteration": "LamajmooAAoona ila meeqati yawmin maAAloomin",
+   "translation": "Are to be gathered together for the appointment of a known Day"
+  },
+  {
+   "number": 51,
+   "arabic": "ثُمَّ إِنَّكُمۡ أَيُّهَا ٱلضَّآلُّونَ ٱلۡمُكَذِّبُونَ",
+   "transliteration": "Thumma innakum ayyuha alddalloona almukaththiboona",
+   "translation": "Then indeed you, O those astray [who are] deniers"
+  },
+  {
+   "number": 52,
+   "arabic": "لَأٓكِلُونَ مِن شَجَرٖ مِّن زَقُّومٖ",
+   "transliteration": "Laakiloona min shajarin min zaqqoomin",
+   "translation": "Will be eating from trees of zaqqum"
+  },
+  {
+   "number": 53,
+   "arabic": "فَمَالِـُٔونَ مِنۡهَا ٱلۡبُطُونَ",
+   "transliteration": "Famalioona minha albutoona",
+   "translation": "And filling with it your bellies"
+  },
+  {
+   "number": 54,
+   "arabic": "فَشَٰرِبُونَ عَلَيۡهِ مِنَ ٱلۡحَمِيمِ",
+   "transliteration": "Fashariboona AAalayhi mina alhameemi",
+   "translation": "And drinking on top of it from scalding water"
+  },
+  {
+   "number": 55,
+   "arabic": "فَشَٰرِبُونَ شُرۡبَ ٱلۡهِيمِ",
+   "transliteration": "Fashariboona shurba alheemi",
+   "translation": "And will drink as the drinking of thirsty camels"
+  },
+  {
+   "number": 56,
+   "arabic": "هَٰذَا نُزُلُهُمۡ يَوۡمَ ٱلدِّينِ",
+   "transliteration": "Hatha nuzuluhum yawma alddeeni",
+   "translation": "That is their accommodation on the Day of Recompense"
+  },
+  {
+   "number": 57,
+   "arabic": "نَحۡنُ خَلَقۡنَٰكُمۡ فَلَوۡلَا تُصَدِّقُونَ",
+   "transliteration": "Nahnu khalaqnakum falawla tusaddiqoona",
+   "translation": "We have created you, so why do you not believe"
+  },
+  {
+   "number": 58,
+   "arabic": "أَفَرَءَيۡتُم مَّا تُمۡنُونَ",
+   "transliteration": "Afaraaytum ma tumnoona",
+   "translation": "Have you seen that which you emit"
+  },
+  {
+   "number": 59,
+   "arabic": "ءَأَنتُمۡ تَخۡلُقُونَهُۥٓ أَمۡ نَحۡنُ ٱلۡخَٰلِقُونَ",
+   "transliteration": "Aantum takhluqoonahu am nahnu alkhaliqoona",
+   "translation": "Is it you who creates it, or are We the Creator"
+  },
+  {
+   "number": 60,
+   "arabic": "نَحۡنُ قَدَّرۡنَا بَيۡنَكُمُ ٱلۡمَوۡتَ وَمَا نَحۡنُ بِمَسۡبُوقِينَ",
+   "transliteration": "Nahnu qaddarna baynakumu almawta wama nahnu bimasbooqeena",
+   "translation": "We have decreed death among you, and We are not to be outdone"
+  },
+  {
+   "number": 61,
+   "arabic": "عَلَىٰٓ أَن نُّبَدِّلَ أَمۡثَٰلَكُمۡ وَنُنشِئَكُمۡ فِي مَا لَا تَعۡلَمُونَ",
+   "transliteration": "AAala an nubaddila amthalakum wanunshiakum fee ma la taAAlamoona",
+   "translation": "In that We will change your likenesses and produce you in that [form] which you do not know"
+  },
+  {
+   "number": 62,
+   "arabic": "وَلَقَدۡ عَلِمۡتُمُ ٱلنَّشۡأَةَ ٱلۡأُولَىٰ فَلَوۡلَا تَذَكَّرُونَ",
+   "transliteration": "Walaqad AAalimtumu alnnashata aloola falawla tathakkaroona",
+   "translation": "And you have already known the first creation, so will you not remember"
+  },
+  {
+   "number": 63,
+   "arabic": "أَفَرَءَيۡتُم مَّا تَحۡرُثُونَ",
+   "transliteration": "Afaraaytum ma tahruthoona",
+   "translation": "And have you seen that [seed] which you sow"
+  },
+  {
+   "number": 64,
+   "arabic": "ءَأَنتُمۡ تَزۡرَعُونَهُۥٓ أَمۡ نَحۡنُ ٱلزَّـٰرِعُونَ",
+   "transliteration": "Aantum tazraAAoonahu am nahnu alzzariAAoona",
+   "translation": "Is it you who makes it grow, or are We the grower"
+  },
+  {
+   "number": 65,
+   "arabic": "لَوۡ نَشَآءُ لَجَعَلۡنَٰهُ حُطَٰمٗا فَظَلۡتُمۡ تَفَكَّهُونَ",
+   "transliteration": "Law nashao lajaAAalnahu hutaman fathaltum tafakkahoona",
+   "translation": "If We willed, We could make it [dry] debris, and you would remain in wonder"
+  },
+  {
+   "number": 66,
+   "arabic": "إِنَّا لَمُغۡرَمُونَ",
+   "transliteration": "Inna lamughramoona",
+   "translation": "[Saying], \"Indeed, we are [now] in debt"
+  },
+  {
+   "number": 67,
+   "arabic": "بَلۡ نَحۡنُ مَحۡرُومُونَ",
+   "transliteration": "Bal nahnu mahroomoona",
+   "translation": "Rather, we have been deprived"
+  },
+  {
+   "number": 68,
+   "arabic": "أَفَرَءَيۡتُمُ ٱلۡمَآءَ ٱلَّذِي تَشۡرَبُونَ",
+   "transliteration": "Afaraaytumu almaa allathee tashraboona",
+   "translation": "And have you seen the water that you drink"
+  },
+  {
+   "number": 69,
+   "arabic": "ءَأَنتُمۡ أَنزَلۡتُمُوهُ مِنَ ٱلۡمُزۡنِ أَمۡ نَحۡنُ ٱلۡمُنزِلُونَ",
+   "transliteration": "Aantum anzaltumoohu mina almuzni am nahnu almunziloona",
+   "translation": "Is it you who brought it down from the clouds, or is it We who bring it down"
+  },
+  {
+   "number": 70,
+   "arabic": "لَوۡ نَشَآءُ جَعَلۡنَٰهُ أُجَاجٗا فَلَوۡلَا تَشۡكُرُونَ",
+   "transliteration": "Law nashao jaAAalnahu ojajan falawla tashkuroona",
+   "translation": "If We willed, We could make it bitter, so why are you not grateful"
+  },
+  {
+   "number": 71,
+   "arabic": "أَفَرَءَيۡتُمُ ٱلنَّارَ ٱلَّتِي تُورُونَ",
+   "transliteration": "Afaraaytumu alnnara allatee tooroona",
+   "translation": "And have you seen the fire that you ignite"
+  },
+  {
+   "number": 72,
+   "arabic": "ءَأَنتُمۡ أَنشَأۡتُمۡ شَجَرَتَهَآ أَمۡ نَحۡنُ ٱلۡمُنشِـُٔونَ",
+   "transliteration": "Aantum anshatum shajarataha am nahnu almunshioona",
+   "translation": "Is it you who produced its tree, or are We the producer"
+  },
+  {
+   "number": 73,
+   "arabic": "نَحۡنُ جَعَلۡنَٰهَا تَذۡكِرَةٗ وَمَتَٰعٗا لِّلۡمُقۡوِينَ",
+   "transliteration": "Nahnu jaAAalnaha tathkiratan wamataAAan lilmuqweena",
+   "translation": "We have made it a reminder and provision for the travelers"
+  },
+  {
+   "number": 74,
+   "arabic": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+   "transliteration": "Fasabbih biismi rabbika alAAatheemi",
+   "translation": "So exalt the name of your Lord, the Most Great"
+  },
+  {
+   "number": 75,
+   "arabic": "۞فَلَآ أُقۡسِمُ بِمَوَٰقِعِ ٱلنُّجُومِ",
+   "transliteration": "Fala oqsimu bimawaqiAAi alnnujoomi",
+   "translation": "Then I swear by the setting of the stars"
+  },
+  {
+   "number": 76,
+   "arabic": "وَإِنَّهُۥ لَقَسَمٞ لَّوۡ تَعۡلَمُونَ عَظِيمٌ",
+   "transliteration": "Wainnahu laqasamun law taAAlamoona AAatheemun",
+   "translation": "And indeed, it is an oath - if you could know - [most] great"
+  },
+  {
+   "number": 77,
+   "arabic": "إِنَّهُۥ لَقُرۡءَانٞ كَرِيمٞ",
+   "transliteration": "Innahu laquranun kareemun",
+   "translation": "Indeed, it is a noble Qur'an"
+  },
+  {
+   "number": 78,
+   "arabic": "فِي كِتَٰبٖ مَّكۡنُونٖ",
+   "transliteration": "Fee kitabin maknoonin",
+   "translation": "In a Register well-protected"
+  },
+  {
+   "number": 79,
+   "arabic": "لَّا يَمَسُّهُۥٓ إِلَّا ٱلۡمُطَهَّرُونَ",
+   "transliteration": "La yamassuhu illa almutahharoona",
+   "translation": "None touch it except the purified"
+  },
+  {
+   "number": 80,
+   "arabic": "تَنزِيلٞ مِّن رَّبِّ ٱلۡعَٰلَمِينَ",
+   "transliteration": "Tanzeelun min rabbi alAAalameena",
+   "translation": "[It is] a revelation from the Lord of the worlds"
+  },
+  {
+   "number": 81,
+   "arabic": "أَفَبِهَٰذَا ٱلۡحَدِيثِ أَنتُم مُّدۡهِنُونَ",
+   "transliteration": "Afabihatha alhadeethi antum mudhinoona",
+   "translation": "Then is it to this statement that you are indifferent"
+  },
+  {
+   "number": 82,
+   "arabic": "وَتَجۡعَلُونَ رِزۡقَكُمۡ أَنَّكُمۡ تُكَذِّبُونَ",
+   "transliteration": "WatajAAaloona rizqakum annakum tukaththiboona",
+   "translation": "And make [the thanks for] your provision that you deny [the Provider]"
+  },
+  {
+   "number": 83,
+   "arabic": "فَلَوۡلَآ إِذَا بَلَغَتِ ٱلۡحُلۡقُومَ",
+   "transliteration": "Falawla itha balaghati alhulqooma",
+   "translation": "Then why, when the soul at death reaches the throat"
+  },
+  {
+   "number": 84,
+   "arabic": "وَأَنتُمۡ حِينَئِذٖ تَنظُرُونَ",
+   "transliteration": "Waantum heenaithin tanthuroona",
+   "translation": "And you are at that time looking on"
+  },
+  {
+   "number": 85,
+   "arabic": "وَنَحۡنُ أَقۡرَبُ إِلَيۡهِ مِنكُمۡ وَلَٰكِن لَّا تُبۡصِرُونَ",
+   "transliteration": "Wanahnu aqrabu ilayhi minkum walakin la tubsiroona",
+   "translation": "And Our angels are nearer to him than you, but you do not see"
+  },
+  {
+   "number": 86,
+   "arabic": "فَلَوۡلَآ إِن كُنتُمۡ غَيۡرَ مَدِينِينَ",
+   "transliteration": "Falawla in kuntum ghayra madeeneena",
+   "translation": "Then why do you not, if you are not to be recompensed"
+  },
+  {
+   "number": 87,
+   "arabic": "تَرۡجِعُونَهَآ إِن كُنتُمۡ صَٰدِقِينَ",
+   "transliteration": "TarjiAAoonaha in kuntum sadiqeena",
+   "translation": "Bring it back, if you should be truthful"
+  },
+  {
+   "number": 88,
+   "arabic": "فَأَمَّآ إِن كَانَ مِنَ ٱلۡمُقَرَّبِينَ",
+   "transliteration": "Faamma in kana mina almuqarrabeena",
+   "translation": "And if the deceased was of those brought near to Allah"
+  },
+  {
+   "number": 89,
+   "arabic": "فَرَوۡحٞ وَرَيۡحَانٞ وَجَنَّتُ نَعِيمٖ",
+   "transliteration": "Farawhun warayhanun wajannatu naAAeemin",
+   "translation": "Then [for him is] rest and bounty and a garden of pleasure"
+  },
+  {
+   "number": 90,
+   "arabic": "وَأَمَّآ إِن كَانَ مِنۡ أَصۡحَٰبِ ٱلۡيَمِينِ",
+   "transliteration": "Waamma in kana min ashabi alyameeni",
+   "translation": "And if he was of the companions of the right"
+  },
+  {
+   "number": 91,
+   "arabic": "فَسَلَٰمٞ لَّكَ مِنۡ أَصۡحَٰبِ ٱلۡيَمِينِ",
+   "transliteration": "Fasalamun laka min ashabi alyameeni",
+   "translation": "Then [the angels will say], \"Peace for you; [you are] from the companions of the right"
+  },
+  {
+   "number": 92,
+   "arabic": "وَأَمَّآ إِن كَانَ مِنَ ٱلۡمُكَذِّبِينَ ٱلضَّآلِّينَ",
+   "transliteration": "Waamma in kana mina almukaththibeena alddalleena",
+   "translation": "But if he was of the deniers [who were] astray"
+  },
+  {
+   "number": 93,
+   "arabic": "فَنُزُلٞ مِّنۡ حَمِيمٖ",
+   "transliteration": "Fanuzulun min hameemin",
+   "translation": "Then [for him is] accommodation of scalding water"
+  },
+  {
+   "number": 94,
+   "arabic": "وَتَصۡلِيَةُ جَحِيمٍ",
+   "transliteration": "Watasliyatu jaheemin",
+   "translation": "And burning in Hellfire"
+  },
+  {
+   "number": 95,
+   "arabic": "إِنَّ هَٰذَا لَهُوَ حَقُّ ٱلۡيَقِينِ",
+   "transliteration": "Inna hatha lahuwa haqqu alyaqeeni",
+   "translation": "Indeed, this is the true certainty"
+  },
+  {
+   "number": 96,
+   "arabic": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+   "transliteration": "Fasabbih biismi rabbika alAAatheemi",
+   "translation": "So exalt the name of your Lord, the Most Great"
+  }
+ ]
+}

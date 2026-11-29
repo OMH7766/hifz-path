@@ -1,0 +1,284 @@
+{
+ "number": 79,
+ "nameArabic": "النازعات",
+ "nameEnglish": "An-Nazi'at",
+ "meaning": "Those who drag forth",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "وَٱلنَّـٰزِعَٰتِ غَرۡقٗا",
+   "transliteration": "WaalnnaziAAati gharqan",
+   "translation": "By those [angels] who extract with violence"
+  },
+  {
+   "number": 2,
+   "arabic": "وَٱلنَّـٰشِطَٰتِ نَشۡطٗا",
+   "transliteration": "Waalnnashitati nashtan",
+   "translation": "And [by] those who remove with ease"
+  },
+  {
+   "number": 3,
+   "arabic": "وَٱلسَّـٰبِحَٰتِ سَبۡحٗا",
+   "transliteration": "Waalssabihati sabhan",
+   "translation": "And [by] those who glide [as if] swimming"
+  },
+  {
+   "number": 4,
+   "arabic": "فَٱلسَّـٰبِقَٰتِ سَبۡقٗا",
+   "transliteration": "Faalssabiqati sabqan",
+   "translation": "And those who race each other in a race"
+  },
+  {
+   "number": 5,
+   "arabic": "فَٱلۡمُدَبِّرَٰتِ أَمۡرٗا",
+   "transliteration": "Faalmudabbirati amran",
+   "translation": "And those who arrange [each] matter"
+  },
+  {
+   "number": 6,
+   "arabic": "يَوۡمَ تَرۡجُفُ ٱلرَّاجِفَةُ",
+   "transliteration": "Yawma tarjufu alrrajifatu",
+   "translation": "On the Day the blast [of the Horn] will convulse [creation]"
+  },
+  {
+   "number": 7,
+   "arabic": "تَتۡبَعُهَا ٱلرَّادِفَةُ",
+   "transliteration": "TatbaAAuha alrradifatu",
+   "translation": "There will follow it the subsequent [one]"
+  },
+  {
+   "number": 8,
+   "arabic": "قُلُوبٞ يَوۡمَئِذٖ وَاجِفَةٌ",
+   "transliteration": "Quloobun yawmaithin wajifatun",
+   "translation": "Hearts, that Day, will tremble"
+  },
+  {
+   "number": 9,
+   "arabic": "أَبۡصَٰرُهَا خَٰشِعَةٞ",
+   "transliteration": "Absaruha khashiAAatun",
+   "translation": "Their eyes humbled"
+  },
+  {
+   "number": 10,
+   "arabic": "يَقُولُونَ أَءِنَّا لَمَرۡدُودُونَ فِي ٱلۡحَافِرَةِ",
+   "transliteration": "Yaqooloona ainna lamardoodoona fee alhafirati",
+   "translation": "They are [presently] saying, \"Will we indeed be returned to [our] former state [of life]"
+  },
+  {
+   "number": 11,
+   "arabic": "أَءِذَا كُنَّا عِظَٰمٗا نَّخِرَةٗ",
+   "transliteration": "Aitha kunna AAithaman nakhiratan",
+   "translation": "Even if we should be decayed bones"
+  },
+  {
+   "number": 12,
+   "arabic": "قَالُواْ تِلۡكَ إِذٗا كَرَّةٌ خَاسِرَةٞ",
+   "transliteration": "Qaloo tilka ithan karratun khasiratun",
+   "translation": "They say, \"That, then, would be a losing return"
+  },
+  {
+   "number": 13,
+   "arabic": "فَإِنَّمَا هِيَ زَجۡرَةٞ وَٰحِدَةٞ",
+   "transliteration": "Fainnama hiya zajratun wahidatun",
+   "translation": "Indeed, it will be but one shout"
+  },
+  {
+   "number": 14,
+   "arabic": "فَإِذَا هُم بِٱلسَّاهِرَةِ",
+   "transliteration": "Faitha hum bialssahirati",
+   "translation": "And suddenly they will be [alert] upon the earth's surface"
+  },
+  {
+   "number": 15,
+   "arabic": "هَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ",
+   "transliteration": "Hal ataka hadeethu moosa",
+   "translation": "Has there reached you the story of Moses"
+  },
+  {
+   "number": 16,
+   "arabic": "إِذۡ نَادَىٰهُ رَبُّهُۥ بِٱلۡوَادِ ٱلۡمُقَدَّسِ طُوًى",
+   "transliteration": "Ith nadahu rabbuhu bialwadi almuqaddasi tuwan",
+   "translation": "When his Lord called to him in the sacred valley of Tuwa"
+  },
+  {
+   "number": 17,
+   "arabic": "ٱذۡهَبۡ إِلَىٰ فِرۡعَوۡنَ إِنَّهُۥ طَغَىٰ",
+   "transliteration": "Ithhab ila firAAawna innahu tagha",
+   "translation": "Go to Pharaoh. Indeed, he has transgressed"
+  },
+  {
+   "number": 18,
+   "arabic": "فَقُلۡ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ",
+   "transliteration": "Faqul hal laka ila an tazakka",
+   "translation": "And say to him, 'Would you [be willing to] purify yourself"
+  },
+  {
+   "number": 19,
+   "arabic": "وَأَهۡدِيَكَ إِلَىٰ رَبِّكَ فَتَخۡشَىٰ",
+   "transliteration": "Waahdiyaka ila rabbika fatakhsha",
+   "translation": "And let me guide you to your Lord so you would fear [Him]"
+  },
+  {
+   "number": 20,
+   "arabic": "فَأَرَىٰهُ ٱلۡأٓيَةَ ٱلۡكُبۡرَىٰ",
+   "transliteration": "Faarahu alayata alkubra",
+   "translation": "And he showed him the greatest sign"
+  },
+  {
+   "number": 21,
+   "arabic": "فَكَذَّبَ وَعَصَىٰ",
+   "transliteration": "Fakaththaba waAAasa",
+   "translation": "But Pharaoh denied and disobeyed"
+  },
+  {
+   "number": 22,
+   "arabic": "ثُمَّ أَدۡبَرَ يَسۡعَىٰ",
+   "transliteration": "Thumma adbara yasAAa",
+   "translation": "Then he turned his back, striving"
+  },
+  {
+   "number": 23,
+   "arabic": "فَحَشَرَ فَنَادَىٰ",
+   "transliteration": "Fahashara fanada",
+   "translation": "And he gathered [his people] and called out"
+  },
+  {
+   "number": 24,
+   "arabic": "فَقَالَ أَنَا۠ رَبُّكُمُ ٱلۡأَعۡلَىٰ",
+   "transliteration": "Faqala ana rabbukumu alaAAla",
+   "translation": "And said, \"I am your most exalted lord"
+  },
+  {
+   "number": 25,
+   "arabic": "فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلۡأٓخِرَةِ وَٱلۡأُولَىٰٓ",
+   "transliteration": "Faakhathahu Allahu nakala alakhirati waaloola",
+   "translation": "So Allah seized him in exemplary punishment for the last and the first [transgression]"
+  },
+  {
+   "number": 26,
+   "arabic": "إِنَّ فِي ذَٰلِكَ لَعِبۡرَةٗ لِّمَن يَخۡشَىٰٓ",
+   "transliteration": "Inna fee thalika laAAibratan liman yakhsha",
+   "translation": "Indeed in that is a warning for whoever would fear [Allah]"
+  },
+  {
+   "number": 27,
+   "arabic": "ءَأَنتُمۡ أَشَدُّ خَلۡقًا أَمِ ٱلسَّمَآءُۚ بَنَىٰهَا",
+   "transliteration": "Aantum ashaddu khalqan ami alssamao banaha",
+   "translation": "Are you a more difficult creation or is the heaven? Allah constructed it"
+  },
+  {
+   "number": 28,
+   "arabic": "رَفَعَ سَمۡكَهَا فَسَوَّىٰهَا",
+   "transliteration": "RafaAAa samkaha fasawwaha",
+   "translation": "He raised its ceiling and proportioned it"
+  },
+  {
+   "number": 29,
+   "arabic": "وَأَغۡطَشَ لَيۡلَهَا وَأَخۡرَجَ ضُحَىٰهَا",
+   "transliteration": "Waaghtasha laylaha waakhraja duhaha",
+   "translation": "And He darkened its night and extracted its brightness"
+  },
+  {
+   "number": 30,
+   "arabic": "وَٱلۡأَرۡضَ بَعۡدَ ذَٰلِكَ دَحَىٰهَآ",
+   "transliteration": "Waalarda baAAda thalika dahaha",
+   "translation": "And after that He spread the earth"
+  },
+  {
+   "number": 31,
+   "arabic": "أَخۡرَجَ مِنۡهَا مَآءَهَا وَمَرۡعَىٰهَا",
+   "transliteration": "Akhraja minha maaha wamarAAaha",
+   "translation": "He extracted from it its water and its pasture"
+  },
+  {
+   "number": 32,
+   "arabic": "وَٱلۡجِبَالَ أَرۡسَىٰهَا",
+   "transliteration": "Waaljibala arsaha",
+   "translation": "And the mountains He set firmly"
+  },
+  {
+   "number": 33,
+   "arabic": "مَتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ",
+   "transliteration": "MataAAan lakum walianAAamikum",
+   "translation": "As provision for you and your grazing livestock"
+  },
+  {
+   "number": 34,
+   "arabic": "فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلۡكُبۡرَىٰ",
+   "transliteration": "Faitha jaati alttammatu alkubra",
+   "translation": "But when there comes the greatest Overwhelming Calamity"
+  },
+  {
+   "number": 35,
+   "arabic": "يَوۡمَ يَتَذَكَّرُ ٱلۡإِنسَٰنُ مَا سَعَىٰ",
+   "transliteration": "Yawma yatathakkaru alinsanu ma saAAa",
+   "translation": "The Day when man will remember that for which he strove"
+  },
+  {
+   "number": 36,
+   "arabic": "وَبُرِّزَتِ ٱلۡجَحِيمُ لِمَن يَرَىٰ",
+   "transliteration": "Waburrizati aljaheemu liman yara",
+   "translation": "And Hellfire will be exposed for [all] those who see"
+  },
+  {
+   "number": 37,
+   "arabic": "فَأَمَّا مَن طَغَىٰ",
+   "transliteration": "Faamma man tagha",
+   "translation": "So as for he who transgressed"
+  },
+  {
+   "number": 38,
+   "arabic": "وَءَاثَرَ ٱلۡحَيَوٰةَ ٱلدُّنۡيَا",
+   "transliteration": "Waathara alhayata alddunya",
+   "translation": "And preferred the life of the world"
+  },
+  {
+   "number": 39,
+   "arabic": "فَإِنَّ ٱلۡجَحِيمَ هِيَ ٱلۡمَأۡوَىٰ",
+   "transliteration": "Fainna aljaheema hiya almawa",
+   "translation": "Then indeed, Hellfire will be [his] refuge"
+  },
+  {
+   "number": 40,
+   "arabic": "وَأَمَّا مَنۡ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفۡسَ عَنِ ٱلۡهَوَىٰ",
+   "transliteration": "Waama man khafa maqama rabbihi wanaha alnnafsa AAani alhawa",
+   "translation": "But as for he who feared the position of his Lord and prevented the soul from [unlawful] inclination"
+  },
+  {
+   "number": 41,
+   "arabic": "فَإِنَّ ٱلۡجَنَّةَ هِيَ ٱلۡمَأۡوَىٰ",
+   "transliteration": "Fainna aljannata hiya almawa",
+   "translation": "Then indeed, Paradise will be [his] refuge"
+  },
+  {
+   "number": 42,
+   "arabic": "يَسۡـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرۡسَىٰهَا",
+   "transliteration": "Yasaloonaka AAani alssaAAati ayyana mursaha",
+   "translation": "They ask you, [O Muhammad], about the Hour: when is its arrival"
+  },
+  {
+   "number": 43,
+   "arabic": "فِيمَ أَنتَ مِن ذِكۡرَىٰهَآ",
+   "transliteration": "Feema anta min thikraha",
+   "translation": "In what [position] are you that you should mention it"
+  },
+  {
+   "number": 44,
+   "arabic": "إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ",
+   "transliteration": "Ila rabbika muntahaha",
+   "translation": "To your Lord is its finality"
+  },
+  {
+   "number": 45,
+   "arabic": "إِنَّمَآ أَنتَ مُنذِرُ مَن يَخۡشَىٰهَا",
+   "transliteration": "Innama anta munthiru man yakhshaha",
+   "translation": "You are only a warner for those who fear it"
+  },
+  {
+   "number": 46,
+   "arabic": "كَأَنَّهُمۡ يَوۡمَ يَرَوۡنَهَا لَمۡ يَلۡبَثُوٓاْ إِلَّا عَشِيَّةً أَوۡ ضُحَىٰهَا",
+   "transliteration": "Kaannahum yawma yarawnaha lam yalbathoo illa AAashiyyatan aw duhaha",
+   "translation": "It will be, on the Day they see it, as though they had not remained [in the world] except for an afternoon or a morning thereof"
+  }
+ ]
+}

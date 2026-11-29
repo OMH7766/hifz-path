@@ -1,0 +1,38 @@
+{
+ "number": 97,
+ "nameArabic": "القدر",
+ "nameEnglish": "Al-Qadr",
+ "meaning": "The Power",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "إِنَّآ أَنزَلۡنَٰهُ فِي لَيۡلَةِ ٱلۡقَدۡرِ",
+   "transliteration": "Inna anzalnahu fee laylati alqadri",
+   "translation": "Indeed, We sent the Qur'an down during the Night of Decree"
+  },
+  {
+   "number": 2,
+   "arabic": "وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ",
+   "transliteration": "Wama adraka ma laylatu alqadri",
+   "translation": "And what can make you know what is the Night of Decree"
+  },
+  {
+   "number": 3,
+   "arabic": "لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرٞ مِّنۡ أَلۡفِ شَهۡرٖ",
+   "transliteration": "Laylatu alqadri khayrun min alfi shahrin",
+   "translation": "The Night of Decree is better than a thousand months"
+  },
+  {
+   "number": 4,
+   "arabic": "تَنَزَّلُ ٱلۡمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذۡنِ رَبِّهِم مِّن كُلِّ أَمۡرٖ",
+   "transliteration": "Tanazzalu almalaikatu waalrroohu feeha biithni rabbihim min kulli amrin",
+   "translation": "The angels and the Spirit descend therein by permission of their Lord for every matter"
+  },
+  {
+   "number": 5,
+   "arabic": "سَلَٰمٌ هِيَ حَتَّىٰ مَطۡلَعِ ٱلۡفَجۡرِ",
+   "transliteration": "Salamun hiya hatta matlaAAi alfajri",
+   "translation": "Peace it is until the emergence of dawn"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "number": 106,
+ "nameArabic": "قريش",
+ "nameEnglish": "Quraysh",
+ "meaning": "Quraysh",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "لِإِيلَٰفِ قُرَيۡشٍ",
+   "transliteration": "Lieelafi qurayshin",
+   "translation": "For the accustomed security of the Quraysh"
+  },
+  {
+   "number": 2,
+   "arabic": "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+   "transliteration": "Eelafihim rihlata alshshitai waalssayfi",
+   "translation": "Their accustomed security [in] the caravan of winter and summer"
+  },
+  {
+   "number": 3,
+   "arabic": "فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ",
+   "transliteration": "FalyaAAbudoo rabba hatha albayti",
+   "translation": "Let them worship the Lord of this House"
+  },
+  {
+   "number": 4,
+   "arabic": "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ",
+   "transliteration": "Allathee atAAamahum min jooAAin waamanahum min khawfin",
+   "translation": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear"
+  }
+ ]
+}

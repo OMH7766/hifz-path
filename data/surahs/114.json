@@ -1,0 +1,44 @@
+{
+ "number": 114,
+ "nameArabic": "الناس",
+ "nameEnglish": "An-Nas",
+ "meaning": "Mankind",
+ "verses": [
+  {
+   "number": 1,
+   "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+   "transliteration": "Qul aAAoothu birabbi alnnasi",
+   "translation": "Say, \"I seek refuge in the Lord of mankind"
+  },
+  {
+   "number": 2,
+   "arabic": "مَلِكِ ٱلنَّاسِ",
+   "transliteration": "Maliki alnnasi",
+   "translation": "The Sovereign of mankind"
+  },
+  {
+   "number": 3,
+   "arabic": "إِلَٰهِ ٱلنَّاسِ",
+   "transliteration": "Ilahi alnnasi",
+   "translation": "The God of mankind"
+  },
+  {
+   "number": 4,
+   "arabic": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+   "transliteration": "Min sharri alwaswasi alkhannasi",
+   "translation": "From the evil of the retreating whisperer"
+  },
+  {
+   "number": 5,
+   "arabic": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+   "transliteration": "Allathee yuwaswisu fee sudoori alnnasi",
+   "translation": "Who whispers [evil] into the breasts of mankind"
+  },
+  {
+   "number": 6,
+   "arabic": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+   "transliteration": "Mina aljinnati wa alnnasm",
+   "translation": "From among the jinn and mankind"
+  }
+ ]
+}

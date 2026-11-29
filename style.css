@@ -1,0 +1,64 @@
+/*
+  CSS = rules of the form   selector { property: value; }
+  The selector says WHICH elements, the properties say HOW they look.
+*/
+
+/* Variables: define colours once, reuse everywhere. Change one line to re-theme the app. */
+:root {
+  --background: #f2f4f9;
+  --card: #ffffff;
+  --text: #141c38;
+  --muted: #5a6482;
+  --accent: #2742a8;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+/* A "class" selector starts with a dot. It matches class="card" in the HTML. */
+.card {
+  max-width: 560px;
+  margin: 0 auto;          /* "auto" left/right margins centre the card */
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.arabic {
+  font-family: "Amiri Quran", serif;
+  font-size: 32px;
+  line-height: 2.2;        /* Arabic with vowel marks needs extra space between lines */
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;           /* put the buttons side by side */
+  gap: 12px;
+  justify-content: center;
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+/* A "pseudo-class": only applies while the button is disabled */
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
