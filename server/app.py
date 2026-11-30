@@ -48,14 +48,27 @@ def warm_up():
     threading.Thread(target=model, daemon=True).start()
 
 
-def decode(data: bytes) -> np.ndarray:
+ERRORS = {
+    "unreadable": {"en": "Could not read the recording. Try recording again.", "es": "No se pudo leer la grabación. Intenta grabar de nuevo."},
+    "no_ayah": {"en": "That surah and ayah do not exist.", "es": "Esa sura y aleya no existen."},
+    "too_long": {"en": "The recording is too long.", "es": "La grabación es demasiado larga."},
+    "too_short": {"en": "The recording is too short. Recite the whole ayah.", "es": "La grabación es muy corta. Recita la aleya completa."},
+    "silent": {"en": "The recording is silent. Check your microphone.", "es": "La grabación no tiene sonido. Revisa tu micrófono."},
+}
+
+
+def fail(status: int, key: str, lang: str):
+    raise HTTPException(status, ERRORS[key].get(lang, ERRORS[key]["en"]))
+
+
+def decode(data: bytes, lang: str = "en") -> np.ndarray:
     """Any audio format the browser records (webm/opus, mp4/aac, wav...) -> 16 kHz mono floats."""
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", "pipe:0", "-t", str(MAX_SECONDS), "-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "pipe:1"],
         input=data, capture_output=True, timeout=60,
     )
     if proc.returncode != 0 or not proc.stdout:
-        raise HTTPException(400, "Could not read the recording. Try recording again.")
+        fail(400, "unreadable", lang)
     return np.frombuffer(proc.stdout, dtype=np.float32)
 
 
@@ -65,17 +78,18 @@ def health():
 
 
 @app.post("/check")
-async def check(audio: UploadFile = File(...), surah: int = Form(...), ayah: int = Form(...)):
+async def check(audio: UploadFile = File(...), surah: int = Form(...), ayah: int = Form(...), lang: str = Form("en")):
+    lang = lang if lang in ("en", "es") else "en"
     if not (1 <= surah <= 114) or not (1 <= ayah <= AYAH_COUNTS[surah - 1]):
-        raise HTTPException(400, "That surah and ayah do not exist.")
+        fail(400, "no_ayah", lang)
     data = await audio.read()
     if len(data) > MAX_BYTES:
-        raise HTTPException(413, "The recording is too long.")
-    wave = decode(data)
+        fail(413, "too_long", lang)
+    wave = decode(data, lang)
     if len(wave) < SAMPLE_RATE * 0.5:
-        raise HTTPException(400, "The recording is too short. Recite the whole ayah.")
+        fail(400, "too_short", lang)
     if np.max(np.abs(wave)) < 0.01:
-        raise HTTPException(400, "The recording is silent. Check your microphone.")
+        fail(400, "silent", lang)
     # a little silence on both sides helps the model hear the first and last sounds
     pad = np.zeros(int(0.4 * SAMPLE_RATE), dtype=np.float32)
     wave = np.concatenate([pad, wave, pad])
@@ -84,4 +98,4 @@ async def check(audio: UploadFile = File(...), surah: int = Form(...), ayah: int
     with _lock:   # one recording at a time keeps memory use predictable on a small server
         out = model()([wave], [ref], sampling_rate=SAMPLE_RATE)[0]
     probs = [float(p) for p in out.phonemes.probs]
-    return analyse(surah, ayah, out.phonemes.text, out.sifat, probs)
+    return analyse(surah, ayah, out.phonemes.text, out.sifat, probs, lang)

@@ -147,15 +147,72 @@ class Issue:
         return {"word": self.word, "kind": self.kind, "message": self.message}
 
 
-def counts(n: int) -> str:
-    return f"{n} count" + ("" if n == 1 else "s")
+def counts(n: int, lang: str = "en") -> str:
+    return msg(lang, "count" if n == 1 else "counts", n=n)
+
+# Messages shown to the learner, in English and Spanish. Placeholders are filled with str.format.
+MESSAGES = {
+    "en": {
+        "count": "{n} count", "counts": "{n} counts",
+        "madd_short": "Madd too short: held about {got}, it needs {want}.",
+        "madd_long": "Madd too long: held about {got}, it needs {want}.",
+        "ghunnah_short": "Ghunnah on {l} too short: hold the nasal sound for about 2 counts.",
+        "shaddah_missing": "Shaddah on {l} not held: the letter should be doubled.",
+        "shaddah_extra": "{l} doubled where it should be single.",
+        "vowel_wrong": "Wrong vowel on {l}: heard {got}, it should be {want}.",
+        "vowel_missing": "Vowel missing on {l}: it should have a {want}.",
+        "vowel_extra": "Extra vowel on {l}: it should have sukun.",
+        "qalqalah_missing": "Qalqalah missing on {l}: give it a light echo.",
+        "qalqalah_extra": "No qalqalah on {l} here.",
+        "letter": "Heard {got} instead of {want}. Check where the letter is pronounced (makhraj).",
+        "missing": "Missing sound: {want}.",
+        "extra": "Extra sound: {got}.",
+        "sifa": "The letter {l} sounded {got}, it should be {want}.",
+        "notice": "This feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified Quran teacher.",
+    },
+    "es": {
+        "count": "{n} tiempo", "counts": "{n} tiempos",
+        "madd_short": "Madd demasiado corto: duró {got}, necesita {want}.",
+        "madd_long": "Madd demasiado largo: duró {got}, necesita {want}.",
+        "ghunnah_short": "Gunna en {l} demasiado corta: mantén el sonido nasal unos 2 tiempos.",
+        "shaddah_missing": "Shadda en {l} no sostenida: la letra debe sonar doble.",
+        "shaddah_extra": "{l} sonó doble cuando debería ser simple.",
+        "vowel_wrong": "Vocal incorrecta en {l}: se oyó {got}, debería ser {want}.",
+        "vowel_missing": "Falta la vocal en {l}: debería llevar {want}.",
+        "vowel_extra": "Vocal de más en {l}: debería llevar sukún.",
+        "qalqalah_missing": "Falta la qalqala en {l}: dale un ligero rebote.",
+        "qalqalah_extra": "Aquí {l} no lleva qalqala.",
+        "letter": "Se oyó {got} en lugar de {want}. Revisa dónde se pronuncia la letra (makhraj).",
+        "missing": "Falta un sonido: {want}.",
+        "extra": "Sonido de más: {got}.",
+        "sifa": "La letra {l} sonó {got}, debería ser {want}.",
+        "notice": "Estas correcciones vienen de un modelo de IA y pueden equivocarse. Son una ayuda, no sustituyen a un maestro de Corán cualificado.",
+    },
+}
+VOWEL_NAMES_ES = {"fatha": "fatha", "damma": "damma", "kasra": "kasra", "fatha with imala": "fatha con imala", "shortened damma": "damma abreviada"}
+SIFA_LABELS_ES = {"heavy (tafkheem)": "pesada (tafjim)", "light (tarqeeq)": "ligera (tarqiq)", "slightly heavy": "algo pesada",
+                  "with ghunnah": "con gunna", "without ghunnah": "sin gunna", "with qalqalah": "con qalqala", "without qalqalah": "sin qalqala"}
+
+
+def msg(lang: str, key: str, **kw) -> str:
+    table = MESSAGES.get(lang, MESSAGES["en"])
+    return table.get(key, MESSAGES["en"][key]).format(**kw)
+
+
+def vname(lang: str, v: str) -> str:
+    n = VOWEL_NAMES.get(v, v)
+    return VOWEL_NAMES_ES.get(n, n) if lang == "es" else n
+
+
+def slabel(lang: str, label: str) -> str:
+    return SIFA_LABELS_ES.get(label, label) if lang == "es" else label
 
 
 def name(ch: str) -> str:
     return LETTER_NAMES.get(ch, ch)
 
 
-def compare(ref: Reference, heard: str, probs: list[float] | None = None) -> list[Issue]:
+def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: str = "en") -> list[Issue]:
     exp_u, got_u = to_units(ref.phonemes), to_units(heard, probs)
     sure = lambda us: all(u.conf >= PHONEME_CONFIDENCE for u in us)
     sm = SequenceMatcher(None, [u.key for u in exp_u], [u.key for u in got_u], autojunk=False)
@@ -172,48 +229,48 @@ def compare(ref: Reference, heard: str, probs: list[float] | None = None) -> lis
                 w = word_of(e)
                 if e.base in MADD and g.count != e.count:
                     if g.count < e.count:
-                        issues.append(Issue(w, "madd", f"Madd too short: held about {counts(g.count)}, it needs {counts(e.count)}."))
+                        issues.append(Issue(w, "madd", msg(lang, "madd_short", got=counts(g.count, lang), want=counts(e.count, lang))))
                     else:
-                        issues.append(Issue(w, "madd", f"Madd too long: held about {counts(g.count)}, it needs {counts(e.count)}."))
+                        issues.append(Issue(w, "madd", msg(lang, "madd_long", got=counts(g.count, lang), want=counts(e.count, lang))))
                 elif e.base in NASAL and g.count < e.count and e.count >= 2:
-                    issues.append(Issue(w, "ghunnah", f"Ghunnah on {name(e.base)} too short: hold the nasal sound for about 2 counts."))
+                    issues.append(Issue(w, "ghunnah", msg(lang, "ghunnah_short", l=name(e.base))))
                 elif e.count >= 2 and g.count < e.count and subtle_ok:
-                    issues.append(Issue(w, "shaddah", f"Shaddah on {name(e.base)} not held: the letter should be doubled."))
+                    issues.append(Issue(w, "shaddah", msg(lang, "shaddah_missing", l=name(e.base))))
                 elif e.count < g.count and e.base not in MADD and subtle_ok:
-                    issues.append(Issue(w, "shaddah", f"{name(e.base)} doubled where it should be single."))
+                    issues.append(Issue(w, "shaddah", msg(lang, "shaddah_extra", l=name(e.base))))
                 if e.vowel != g.vowel and subtle_ok:
                     if e.vowel and g.vowel:
-                        issues.append(Issue(w, "vowel", f"Wrong vowel on {name(e.base)}: heard {VOWEL_NAMES.get(g.vowel, g.vowel)}, it should be {VOWEL_NAMES.get(e.vowel, e.vowel)}."))
+                        issues.append(Issue(w, "vowel", msg(lang, "vowel_wrong", l=name(e.base), got=vname(lang, g.vowel), want=vname(lang, e.vowel))))
                     elif e.vowel:
-                        issues.append(Issue(w, "vowel", f"Vowel missing on {name(e.base)}: it should have a {VOWEL_NAMES.get(e.vowel, e.vowel)}."))
+                        issues.append(Issue(w, "vowel", msg(lang, "vowel_missing", l=name(e.base), want=vname(lang, e.vowel))))
                     else:
-                        issues.append(Issue(w, "vowel", f"Extra vowel on {name(e.base)}: it should have sukun."))
+                        issues.append(Issue(w, "vowel", msg(lang, "vowel_extra", l=name(e.base))))
                 if not subtle_ok:
                     continue
                 if e.qalqala and not g.qalqala:
-                    issues.append(Issue(w, "qalqalah", f"Qalqalah missing on {name(e.base)}: give it a light echo."))
+                    issues.append(Issue(w, "qalqalah", msg(lang, "qalqalah_missing", l=name(e.base))))
                 elif g.qalqala and not e.qalqala:
-                    issues.append(Issue(w, "qalqalah", f"No qalqalah on {name(e.base)} here."))
+                    issues.append(Issue(w, "qalqalah", msg(lang, "qalqalah_extra", l=name(e.base))))
         elif op == "replace":
             if not sure(got_u[j1:j2]):
                 continue
             exp_txt = "".join(name(u.base) for u in exp_u[i1:i2])
             got_txt = "".join(name(u.base) for u in got_u[j1:j2])
             issues.append(Issue(word_of(exp_u[i1]), "letter",
-                                f"Heard {got_txt} instead of {exp_txt}. Check where the letter is pronounced (makhraj)."))
+                                msg(lang, "letter", got=got_txt, want=exp_txt)))
         elif op == "delete":
             # a missing sound right next to sounds the model was unsure about is too uncertain to report
             near = got_u[max(0, j1 - 1): j1 + 1]
             if i2 - i1 < 2 and near and not sure(near):
                 continue      # a single missing sound next to uncertain ones; two or more missing are always reported
             exp_txt = "".join(name(u.base) for u in exp_u[i1:i2])
-            issues.append(Issue(word_of(exp_u[i1]), "missing", f"Missing sound: {exp_txt}."))
+            issues.append(Issue(word_of(exp_u[i1]), "missing", msg(lang, "missing", want=exp_txt)))
         elif op == "insert":
             if not sure(got_u[j1:j2]):
                 continue
             got_txt = "".join(name(u.base) for u in got_u[j1:j2])
             w = word_of(exp_u[i1]) if i1 < len(exp_u) else last_word()
-            issues.append(Issue(w, "extra", f"Extra sound: {got_txt}."))
+            issues.append(Issue(w, "extra", msg(lang, "extra", got=got_txt)))
     return issues
 
 
@@ -224,7 +281,7 @@ SIFA_MESSAGES = {
 }
 
 
-def compare_sifat(ref: Reference, model_sifat: list) -> list[Issue]:
+def compare_sifat(ref: Reference, model_sifat: list, lang: str = "en") -> list[Issue]:
     """Compare letter qualities for sound groups the model heard exactly as expected."""
     exp_groups = [s.phonemes for s in ref.sifat]
     got_groups = [s.phonemes_group for s in model_sifat]
@@ -248,15 +305,15 @@ def compare_sifat(ref: Reference, model_sifat: list) -> list[Issue]:
                 letter = name(exp_groups[ei][0])
                 w = ref.ph_to_word[min(starts[ei], len(ref.ph_to_word) - 1)]
                 issues.append(Issue(w, attr if attr != "tafkheem_or_taqeeq" else "tafkheem",
-                                    f"The letter {letter} sounded {labels.get(got.text, got.text)}, it should be {labels.get(want, want)}."))
+                                    msg(lang, "sifa", l=letter, got=slabel(lang, labels.get(got.text, got.text)), want=slabel(lang, labels.get(want, want)))))
     return issues
 
 
-def analyse(surah: int, ayah: int, heard: str, model_sifat: list, probs: list[float] | None = None) -> dict:
+def analyse(surah: int, ayah: int, heard: str, model_sifat: list, probs: list[float] | None = None, lang: str = "en") -> dict:
     refs = build_references(surah, ayah)
     best = min(refs, key=lambda r: _distance(r.phonemes, heard))
     similarity = SequenceMatcher(None, best.phonemes, heard, autojunk=False).ratio()
-    issues = compare(best, heard, probs) + compare_sifat(best, model_sifat)
+    issues = compare(best, heard, probs, lang) + compare_sifat(best, model_sifat, lang)
     # one entry per (word, message), in reading order
     seen, uniq = set(), []
     for it in sorted(issues, key=lambda x: x.word):
@@ -274,7 +331,7 @@ def analyse(surah: int, ayah: int, heard: str, model_sifat: list, probs: list[fl
         "issues": [it.as_dict() for it in uniq],
         "expected_phonemes": best.phonemes,
         "heard_phonemes": heard,
-        "notice": "This feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified Quran teacher.",
+        "notice": msg(lang, "notice"),
     }
 
 

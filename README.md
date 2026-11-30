@@ -14,6 +14,8 @@ No ads, no account: progress stays on your device.
   ghunnah, qalqalah and heavy/light letters, on the exact word.
 - **Spaced review:** each ayah comes back after 1, 2, 4, 8, 16, 32… days, sooner if you miss it.
 - **Streaks, XP and a daily goal**, and it works offline once a surah has been opened.
+- **English or Spanish (Español):** the interface, the meaning of each ayah and the tajweed notes. It starts in Spanish when the phone is set to Spanish; change it under Progress → Settings.
+- **Sound you control:** recitation plays even when an iPhone is on silent; tap the speaker icon at the top to mute.
 
 > Tajweed feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified
 > Quran teacher.
@@ -23,11 +25,10 @@ No ads, no account: progress stays on your device.
 | Folder | What it is |
 |---|---|
 | `docs/` | The web app, served by GitHub Pages. Plain HTML, CSS and JavaScript, no build step needed to run it. |
-| `docs/s/` | Quran text, one JSON file per surah: `[arabic, transliteration, english]` for each ayah. |
+| `docs/s/` | Quran text, one JSON file per surah: `[arabic, transliteration, english, spanish]` for each ayah. |
 | `docs/audio/` | Recitation audio, one MP3 per surah; ayah start times are inside `index.html`. |
 | `docs/config.js` | The address of the tajweed server. |
 | `server/` | The tajweed server: FastAPI + the Quran Muaalem model, deployed as a Hugging Face Space. |
-| `tools/` | `build_web.py` regenerates `docs/index.html` from the prototype source in `tools/source/`. |
 
 ### How the tajweed check works
 
@@ -44,15 +45,18 @@ latest commit messages. It has not yet been tested on real learners' mistakes.
 ## Run it yourself
 
 ```bash
-cd docs && python -m http.server 8000      # then open http://localhost:8000
+cd docs && npx serve -l 8000      # then open http://localhost:8000
 ```
+
+Use a server that supports HTTP range requests (like `serve` above or GitHub Pages): the app jumps to each ayah
+inside a surah's audio file, which Python's `http.server` does not support.
 
 To run the tajweed server locally, see `server/README.md`, then put `http://localhost:7860` in `docs/config.js`.
 
 ## Sources and licences
 
 - **Quran text:** Uthmani script from The Noble Qurʾan Encyclopedia (quranenc.com), English translation by Saheeh
-  International, transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
+  International, Spanish translation by Muhammad Isa García (via Tanzil.net), transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
   package (CC BY-SA 4.0, see `docs/s/LICENSE-quran-json.txt`).
 - **Recitation:** Mishary Rashid Alafasy, from versebyversequran.com via
   [QuranHub](https://github.com/QuranHub/quran-audio-hafs-alafasy). Check versebyversequran.com's licence terms
