@@ -9,6 +9,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script src="config.js"></script>
+<script data-goatcounter="https://hifzpath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font-size:14px}
@@ -371,6 +372,7 @@ const ES={
   'Reset all progress':'Borrar todo el progreso','Erase everything?':'¿Borrar todo?','Cancel':'Cancelar','Erase':'Borrar','Reset':'Restablecer','Progress erased':'Progreso borrado',
   'CREDITS':'Texto: escritura uthmani de The Noble Qurʾan Encyclopedia; inglés: Saheeh International; español: traducción de Muhammad Isa García, versión 1.0.2 de QuranEnc (La Noble Enciclopedia del Corán, quranenc.com); transliteración: Tanzil. Recitación: Mishary Rashid Alafasy (Al-Fatiha y Yuz ʿAmma), de versebyversequran.com vía QuranHub. Revisión de taywid: el modelo Quran Muaalem de obadx (licencia QML).',
   'Hifz Path is free, has no ads, and keeps your progress on this device.':'Hifz Path es gratis, no tiene anuncios y guarda tu progreso en este dispositivo.',
+  'Visits are counted anonymously with GoatCounter, without cookies or personal data.':'Las visitas se cuentan de forma anónima con GoatCounter, sin cookies ni datos personales.',
   'Tajweed feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified Quran teacher.':'Las correcciones de taywid vienen de un modelo de IA y pueden equivocarse. Son una ayuda, no sustituyen a un maestro de Corán cualificado.',
   'Could not load the text. Check your connection and try again.':'No se pudo cargar el texto. Revisa tu conexión e inténtalo de nuevo.',
   '{name} · whole surah':'{name} · sura completa',
@@ -560,8 +562,11 @@ function renderSound(){
 }
 function toggleSound(){ st.soundOff=!st.soundOff; save(); if(st.soundOff) stopAudio(); renderSound(); toast(t(st.soundOff?'Sound off':'Sound on')) }
 document.getElementById('c-sound').onclick=toggleSound;
-document.getElementById('c-lang').onclick=()=>{ st.lang=st.lang==='es'?'en':'es'; save(); applyStatic(); renderSound(); renderAll(); toast(st.lang==='es'?'Español':'English') };
+document.getElementById('c-lang').onclick=()=>{ st.lang=st.lang==='es'?'en':'es'; save(); track('language-'+st.lang); applyStatic(); renderSound(); renderAll(); toast(st.lang==='es'?'Español':'English') };
 document.getElementById('lx-sound').onclick=toggleSound;
+// Anonymous usage counts (GoatCounter: no cookies, no personal data). Ignored on localhost.
+function track(name){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:name,title:name,event:true}) }catch(e){} }
+addEventListener('load',()=>setTimeout(()=>{ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone) track('opened-installed-app') },2000));
 function applyStatic(){
   document.documentElement.lang=st.lang;
   const lb=document.getElementById('c-lang');   // shows the language you switch TO
@@ -685,9 +690,9 @@ function renderProgress(){
     <div class="set-row"><span>${t('Show meaning')}</span><button class="switch" id="set-en" role="switch" aria-checked="${st.showEn}" aria-label="${t('Show meaning')}"></button></div>
     <div class="set-row"><span>${t('Reset all progress')}</span><span class="confirm" id="reset-box">${confirmReset?`<span class="sub">${t('Erase everything?')}</span><button class="pill" id="reset-no">${t('Cancel')}</button><button class="pill" id="reset-yes" style="border-color:var(--bad);color:var(--bad)">${t('Erase')}</button>`:`<button class="pill" id="reset">${t('Reset')}</button>`}</span></div>
   </div>
-  <p class="note">${t('CREDITS')} ${aiNotice()} ${t('Hifz Path is free, has no ads, and keeps your progress on this device.')}</p></div>`;
+  <p class="note">${t('CREDITS')} ${aiNotice()} ${t('Hifz Path is free, has no ads, and keeps your progress on this device.')} ${t('Visits are counted anonymously with GoatCounter, without cookies or personal data.')}</p></div>`;
   el.querySelector('#set-goal').onchange=e=>{st.goal=+e.target.value;save();renderHeader()};
-  el.querySelector('#set-lang').onchange=e=>{st.lang=e.target.value;save();applyStatic();renderSound();renderAll()};
+  el.querySelector('#set-lang').onchange=e=>{st.lang=e.target.value;save();track('language-'+st.lang);applyStatic();renderSound();renderAll()};
   el.querySelector('#set-snd').onclick=()=>{st.soundOff=!st.soundOff;save();if(st.soundOff)stopAudio();renderSound();renderProgress()};
   el.querySelector('#set-tl').onclick=()=>{st.showTl=!st.showTl;save();renderProgress()};
   el.querySelector('#set-ap').onclick=()=>{st.autoPlay=st.autoPlay===false;save();renderProgress()};
@@ -842,6 +847,7 @@ function renderRecallTajweed(ex,v){
     mode='checking'; draw();
     try{ result=await checkTajweed(blob,ex.id,ex.a+1) }
     catch(err){ if(!L||L.q[L.i]!==ex) return; mode='done'; revealed=true; draw(); toast(err.message); selfGrade(); return }
+    track('tajweed-check');
     if(!L||L.q[L.i]!==ex) return;
     mode='done'; draw();
     const okWords=result.words.filter(w=>w.ok).length;
@@ -1061,6 +1067,7 @@ function finish(){
   st.xp+=xp; st.hist[td]=(st.hist[td]||0)+xp;
   if(st.last!==td){st.streak=(st.last===addDays(td,-1)?st.streak:0)+1;st.last=td}
   if(L.key) st.lessons[L.key]={d:td,acc};
+  track(L.review?'review-complete':'lesson-complete');
   for(const [id,a] of L.ayahs){
     const k=id+':'+a, cur=st.ayahs[k], m=L.miss[k]||0;
     if(L.key&&L.key.endsWith(':f')&&cur&&!m&&cur.d>td) continue; // whole-surah pass doesn't rush future reviews

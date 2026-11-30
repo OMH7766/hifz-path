@@ -33,6 +33,7 @@ async function checkApp(browser, locale) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  await page.route('**/gc.zgo.at/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.goatcounter={count(){}}' })); // never send test visits to the real counter
   await page.route('**/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.HIFZ_CONFIG={tajweedApi:""}' }));
   await page.goto(URL); await page.waitForTimeout(800);
   ok(await page.evaluate(() => st.lang) === tag, `[${tag}] starts in the phone's language`);

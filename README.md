@@ -53,6 +53,13 @@ inside a surah's audio file, which Python's `http.server` does not support.
 
 To run the tajweed server locally, see `server/README.md`, then put `http://localhost:7860` in `docs/config.js`.
 
+## Privacy and usage counts
+
+Progress stays on the learner's device. Visits are counted with [GoatCounter](https://www.goatcounter.com)
+(no cookies, no personal data); the dashboard is at https://hifzpath.goatcounter.com. Besides page views, the app
+sends a few anonymous events: `lesson-complete`, `review-complete`, `tajweed-check`, `opened-installed-app`
+and `language-en` / `language-es`. Recordings are sent to the tajweed server only to be checked.
+
 ## Sources and licences
 
 - **Quran text:** Uthmani script from The Noble Qurʾan Encyclopedia (quranenc.com), English translation by Saheeh
