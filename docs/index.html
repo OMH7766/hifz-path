@@ -431,6 +431,8 @@ const ES={
   ' · your streak is now {n} day':' · tu racha es ahora de {n} día',' · your streak is now {n} days':' · tu racha es ahora de {n} días',
   'Accuracy':'Precisión','Ayah':'Aleya','Ayahs':'Aleyas','Daily goal reached':'Meta diaria cumplida'
 };
+// English says "ayah" for one or many ("7 ayah", "Ayah 1–5")
+for(const k of Object.keys(ES)) if(/ayahs/i.test(k)&&!(k in EN)) EN[k]=k.replace(/ayahs/g,'ayah').replace(/Ayahs/g,'Ayah');
 function t(s,v){ let o=(st.lang==='es'?ES[s]:EN[s])||s; if(v) o=o.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m); return o }
 const plural=(n,one,many,v)=>t(n===1?one:many,Object.assign({n},v||{}));
 const mean=v=>st.lang==='es'&&v[3]?v[3]:v[2];        // the meaning of an ayah in the chosen language
@@ -1084,6 +1086,6 @@ lx.hidden=true; document.body.style.overflow=''; L=null;
 applyStatic(); renderSound(); renderHeader(); renderPath();
 </script>
 
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));</script>
 </body>
 </html>
