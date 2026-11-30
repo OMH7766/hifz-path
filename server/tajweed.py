@@ -88,7 +88,8 @@ def to_units(ph: str, probs: list[float] | None = None) -> list[Unit]:
         units[-1].end = len(ph)
     if probs:
         for u in units:
-            span = probs[u.start:max(u.end, u.start + 1)]
+            # confidence in the letter itself (and its repeats for held sounds), not in the vowel after it
+            span = [probs[k] for k in range(u.start, max(u.end, u.start + 1)) if k < len(probs) and ph[k] == u.base]
             u.conf = min(span) if span else 1.0
     return units
 
@@ -102,32 +103,73 @@ class Reference:
     ph_to_word: list[int]
 
 
+def word_lengths(words: list[str]) -> list[int]:
+    """Rough number of sounds in each word on its own, used to split words that merge in recitation."""
+    moshaf = MoshafAttributes(rewaya="hafs", **DEFAULT_MOSHAF)
+    out = []
+    for w in words:
+        try:
+            out.append(max(1, len(quran_phonetizer(w, moshaf, remove_spaces=True).phonemes)))
+        except Exception:
+            out.append(max(1, len([c for c in w if "\u0621" <= c <= "\u064A" or c == "\u0671"])))
+    return out
+
+
+def map_sounds_to_words(spaced: str, lengths: list[int]) -> list[int]:
+    """spaced = the phonetic script with a space between recited words. Some words merge in recitation
+    (idgham across words), so there can be fewer chunks than words. Find the split of words into chunks whose
+    lengths fit best, then share each merged chunk between its words by their own lengths."""
+    chunks = spaced.split()
+    C, W = len(chunks), len(lengths)
+    INF = float("inf")
+    cost = [[INF] * (W + 1) for _ in range(C + 1)]
+    back = [[0] * (W + 1) for _ in range(C + 1)]
+    cost[0][0] = 0
+    for c in range(1, C + 1):
+        for w in range(c, W - (C - c) + 1):
+            for k in range(c - 1, w):              # chunk c holds words k..w-1
+                if cost[c - 1][k] == INF:
+                    continue
+                v = cost[c - 1][k] + abs(len(chunks[c - 1]) - sum(lengths[k:w]))
+                if v < cost[c][w]:
+                    cost[c][w], back[c][w] = v, k
+    groups, w = [], W
+    for c in range(C, 0, -1):
+        k = back[c][w]
+        groups.append((k, w))
+        w = k
+    groups.reverse()
+    out = []
+    for chunk, (k, w) in zip(chunks, groups):
+        total = sum(lengths[k:w]) or 1
+        for i in range(len(chunk)):
+            acc, word = 0, k
+            for j in range(k, w):
+                acc += lengths[j]
+                if i < len(chunk) * acc / total:
+                    word = j
+                    break
+            out.append(word)
+    return out
+
+
 def build_references(surah: int, ayah: int) -> list[Reference]:
     uthmani = Aya(surah, ayah).get().uthmani
     words = uthmani.split()
-    word_of_char, w = [], 0
-    for ch in uthmani:
-        word_of_char.append(w)
-        if ch == " ":
-            w += 1
+    lengths = word_lengths(words)
     refs, seen = [], set()
     for combo in itertools.product(*VARIANTS.values()):
         moshaf = MoshafAttributes(rewaya="hafs", **dict(zip(VARIANTS.keys(), combo)))
         try:
             out = quran_phonetizer(uthmani, moshaf, remove_spaces=True)
+            spaced = quran_phonetizer(uthmani, moshaf, remove_spaces=False).phonemes
         except Exception:
             continue
         if out.phonemes in seen:
             continue
         seen.add(out.phonemes)
-        size = max([len(out.phonemes)] + [mp.end for mp in out.mappings.uth_to_ph]) + 1
-        ph_to_word = [0] * size
-        for ci, mp in enumerate(out.mappings.uth_to_ph[: len(word_of_char)]):
-            for k in range(mp.start, mp.end):
-                ph_to_word[k] = word_of_char[ci]
-        for k in range(1, len(ph_to_word)):           # fill gaps from the left
-            if ph_to_word[k] < ph_to_word[k - 1]:
-                ph_to_word[k] = ph_to_word[k - 1]
+        ph_to_word = map_sounds_to_words(spaced, lengths)
+        ph_to_word.append(ph_to_word[-1] if ph_to_word else 0)
         refs.append(Reference(uthmani, words, out.phonemes, out.sifat, ph_to_word))
     return refs
 
@@ -212,8 +254,11 @@ def name(ch: str) -> str:
     return LETTER_NAMES.get(ch, ch)
 
 
-def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: str = "en") -> list[Issue]:
+def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: str = "en",
+            joined_before: bool = False, joined_after: bool = False) -> list[Issue]:
     exp_u, got_u = to_units(ref.phonemes), to_units(heard, probs)
+    # when the ayah was joined to the one before/after it (wasl), its first/last sound changes: not a mistake
+    edge = lambda i: (joined_before and i == 0) or (joined_after and i >= len(exp_u) - 1)
     sure = lambda us: all(u.conf >= PHONEME_CONFIDENCE for u in us)
     sm = SequenceMatcher(None, [u.key for u in exp_u], [u.key for u in got_u], autojunk=False)
     issues: list[Issue] = []
@@ -222,8 +267,8 @@ def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: 
 
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
-            for e, g in zip(exp_u[i1:i2], got_u[j1:j2]):
-                if g.conf < PHONEME_CONFIDENCE:
+            for ei, (e, g) in enumerate(zip(exp_u[i1:i2], got_u[j1:j2]), start=i1):
+                if g.conf < PHONEME_CONFIDENCE or edge(ei):
                     continue
                 subtle_ok = g.conf >= SUBTLE_CONFIDENCE
                 w = word_of(e)
@@ -258,6 +303,8 @@ def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: 
             got_txt = "".join(name(u.base) for u in got_u[j1:j2])
             issues.append(Issue(word_of(exp_u[i1]), "letter",
                                 msg(lang, "letter", got=got_txt, want=exp_txt)))
+        elif op == "delete" and all(edge(i) for i in range(i1, i2)):
+            continue
         elif op == "delete":
             # a missing sound right next to sounds the model was unsure about is too uncertain to report
             near = got_u[max(0, j1 - 1): j1 + 1]
@@ -273,6 +320,9 @@ def compare(ref: Reference, heard: str, probs: list[float] | None = None, lang: 
             issues.append(Issue(w, "extra", msg(lang, "extra", got=got_txt)))
     return issues
 
+
+HEAVY_LETTERS = {P.khaa, P.saad, P.daad, P.ghyn, P.taa_mofakhama, P.qaf, P.zaa_mofakhama}
+VARIABLE_LETTERS = {P.raa, P.lam, P.alif}   # heavy or light depending on context
 
 SIFA_MESSAGES = {
     "tafkheem_or_taqeeq": {"mofakham": "heavy (tafkheem)", "moraqaq": "light (tarqeeq)", "low_mofakham": "slightly heavy"},
@@ -302,18 +352,61 @@ def compare_sifat(ref: Reference, model_sifat: list, lang: str = "en") -> list[I
                     continue
                 if attr == "qalqla":
                     continue      # already covered by the phoneme comparison
-                letter = name(exp_groups[ei][0])
+                base = exp_groups[ei][0]
+                if attr == "tafkheem_or_taqeeq" and base not in HEAVY_LETTERS and base not in VARIABLE_LETTERS:
+                    continue      # other letters are always light; the model's guess there is noise
+                if attr == "tafkheem_or_taqeeq" and base in HEAVY_LETTERS and got.text != "moraqaq":
+                    continue      # degrees of heaviness are too fine to judge from a phone recording
+                if attr == "ghonna" and base not in NASAL:
+                    continue
+                letter = name(base)
                 w = ref.ph_to_word[min(starts[ei], len(ref.ph_to_word) - 1)]
                 issues.append(Issue(w, attr if attr != "tafkheem_or_taqeeq" else "tafkheem",
                                     msg(lang, "sifa", l=letter, got=slabel(lang, labels.get(got.text, got.text)), want=slabel(lang, labels.get(want, want)))))
     return issues
 
 
+def locate(expected: str, heard: str) -> tuple[int, int]:
+    """Find the ayah inside a recording that also holds other speech: the isti'adha or basmala before it,
+    the next ayah after it, or "amin". Returns the character span of `heard` that best matches `expected`.
+    Recordings that are about the ayah's length are returned whole."""
+    exp_keys = [u.key for u in to_units(expected)]
+    got = to_units(heard)
+    n, m = len(exp_keys), len(got)
+    if m <= n * 1.15 + 2:
+        return 0, len(heard)
+    got_keys = [u.key for u in got]
+    step = max(1, n // 20)
+    best, span = -1.0, (0, m)
+    for length in range(max(1, int(n * 0.6)), min(m, int(n * 1.5) + 2) + 1, step):
+        for i in range(0, m - length + 1, step):
+            r = SequenceMatcher(None, exp_keys, got_keys[i:i + length], autojunk=False).ratio()
+            if r > best:
+                best, span = r, (i, i + length)
+    i, j = span
+    return got[i].start, got[j - 1].end
+
+
 def analyse(surah: int, ayah: int, heard: str, model_sifat: list, probs: list[float] | None = None, lang: str = "en") -> dict:
     refs = build_references(surah, ayah)
+    full_heard, full_probs = heard, probs
+    start, end = locate(refs[0].phonemes, heard)
+    heard = heard[start:end]
+    if probs:
+        probs = probs[start:end]
+    before, after = len(to_units(full_heard[:start])) >= 2, len(to_units(full_heard[end:])) >= 2
+    extra_speech = before or after
+    if (start, end) != (0, len(full_heard)):
+        # keep only the sound groups the model heard inside the located span
+        kept, pos = [], 0
+        for g in model_sifat:
+            if pos >= start and pos + len(g.phonemes_group) <= end:
+                kept.append(g)
+            pos += len(g.phonemes_group)
+        model_sifat = kept
     best = min(refs, key=lambda r: _distance(r.phonemes, heard))
     similarity = SequenceMatcher(None, best.phonemes, heard, autojunk=False).ratio()
-    issues = compare(best, heard, probs, lang) + compare_sifat(best, model_sifat, lang)
+    issues = compare(best, heard, probs, lang, before, after) + compare_sifat(best, model_sifat, lang)
     # one entry per (word, message), in reading order
     seen, uniq = set(), []
     for it in sorted(issues, key=lambda x: x.word):
@@ -331,6 +424,7 @@ def analyse(surah: int, ayah: int, heard: str, model_sifat: list, probs: list[fl
         "issues": [it.as_dict() for it in uniq],
         "expected_phonemes": best.phonemes,
         "heard_phonemes": heard,
+        "extra_speech": extra_speech,      # the recording also had speech before or after this ayah (ignored)
         "notice": msg(lang, "notice"),
     }
 

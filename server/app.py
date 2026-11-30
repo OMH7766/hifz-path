@@ -9,6 +9,7 @@ Run locally:   uvicorn app:app --port 7860
 
 import os
 import subprocess
+import tempfile
 import threading
 
 import numpy as np
@@ -63,10 +64,15 @@ def fail(status: int, key: str, lang: str):
 
 def decode(data: bytes, lang: str = "en") -> np.ndarray:
     """Any audio format the browser records (webm/opus, mp4/aac, wav...) -> 16 kHz mono floats."""
-    proc = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", "pipe:0", "-t", str(MAX_SECONDS), "-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "pipe:1"],
-        input=data, capture_output=True, timeout=60,
-    )
+    # Save to a file first: iPhone recordings (MP4/M4A) keep their index at the end of the file,
+    # which ffmpeg cannot reach when the audio is streamed in through a pipe.
+    with tempfile.NamedTemporaryFile(suffix=".audio") as f:
+        f.write(data)
+        f.flush()
+        proc = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", f.name, "-t", str(MAX_SECONDS), "-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "pipe:1"],
+            capture_output=True, timeout=60,
+        )
     if proc.returncode != 0 or not proc.stdout:
         fail(400, "unreadable", lang)
     return np.frombuffer(proc.stdout, dtype=np.float32)

@@ -404,6 +404,7 @@ const ES={
   'That recording was too short. Recite the whole ayah.':'La grabación fue muy corta. Recita la aleya completa.',
   'That did not sound like the right ayah. It will come back before the lesson ends.':'Eso no sonó como la aleya correcta. Volverá antes de que termine la lección.',
   'No mistakes heard.':'No se oyeron errores.',
+  'You recited more than ayah {n}. Only ayah {n} was checked; the rest was ignored.':'Recitaste más que la aleya {n}. Solo se revisó la aleya {n}; el resto se ignoró.',
   'Your words were right. Look at the tajweed points above.':'Tus palabras fueron correctas. Mira los puntos de taywid de arriba.',
   'Some sounds were missed or changed. They are marked in red, and this ayah will come back.':'Algunos sonidos faltaron o cambiaron. Están marcados en rojo y esta aleya volverá.',
   'Not yet':'Todavía no','I had it':'La sabía','Skip recording and check myself':'Saltar la grabación y comprobar yo mismo',
@@ -805,8 +806,9 @@ function renderRecallTajweed(ex,v){
     if(!result) return '';
     if(!result.same_ayah) return `<p class="score">${t('This did not sound like ayah {n}. Make sure you recite the right ayah, then try again.',{n:ex.a+1})}</p>`;
     const list=(result.issues||[]).filter(i=>result.words[i.word]);
-    if(!list.length) return `<p class="score">${t('No mistakes heard. Mā shāʾ Allāh!')}</p>`;
-    return `<p class="score">${plural(list.length,'{n} thing to check','{n} things to check')}</p><ul class="issues">${list.map(i=>`<li><span class="ar iw">${esc(result.words[i.word].text)}</span><span>${arInline(esc(i.message))}</span></li>`).join('')}</ul>`;
+    const extra=result.extra_speech?`<p class="note">${t('You recited more than ayah {n}. Only ayah {n} was checked; the rest was ignored.',{n:ex.a+1})}</p>`:'';
+    if(!list.length) return `<p class="score">${t('No mistakes heard. Mā shāʾ Allāh!')}</p>`+extra;
+    return `<p class="score">${plural(list.length,'{n} thing to check','{n} things to check')}</p><ul class="issues">${list.map(i=>`<li><span class="ar iw">${esc(result.words[i.word].text)}</span><span>${arInline(esc(i.message))}</span></li>`).join('')}</ul>`+extra;
   };
   const draw=()=>{
     const ay=result?ws.map((w,i)=>`<span class="w ${result.same_ayah&&result.words[i]&&result.words[i].ok?'good':'miss'}">${esc(w)}</span>`).join(' ')+anum:(revealed?ayahHTML(ex.id,ex.a):hiddenAyah);
