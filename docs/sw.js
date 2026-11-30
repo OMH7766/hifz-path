@@ -1,5 +1,5 @@
-// Offline support: the app shell is refreshed from the network when online; surah text and audio are cached once used.
-const SHELL = 'hifz-shell-v2';
+// Offline support: the app shell is refreshed from the network when online; surah text is cached once used. Audio is left to the browser.
+const SHELL = 'hifz-shell-v3';
 const DATA = 'hifz-data';
 const SHELL_FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
@@ -14,7 +14,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (/\/(s|audio)\//.test(url.pathname)) {           // Quran text and recitation never change: cache first
+  if (/\/audio\//.test(url.pathname)) return;          // audio is streamed in ranges by the browser: leave it to the network and HTTP cache
+  if (/\/s\//.test(url.pathname)) {                    // Quran text never changes: cache first
     e.respondWith(caches.open(DATA).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

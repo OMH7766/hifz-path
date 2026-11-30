@@ -161,6 +161,57 @@ s = rep(s, "  else if(ex.t==='recall'){\n", "  else if(ex.t==='recall'){\n    if
 s = rep(s, "  body.parentElement.scrollTop=0; stopAudio();", "  body.parentElement.scrollTop=0; stopAudio(); stopRecording(true);")
 s = rep(s, "function closeLesson(){stopAudio();", "function closeLesson(){stopRecording(true);stopAudio();")
 
+# ---- 3b. Recitation playback with a standard <audio> element instead of Web Audio.
+# iPhones mute Web Audio when the ringer switch is on silent, and Safari blocks sound that
+# does not start from a tap. An <audio> element plays in silent mode and can be unlocked by a tap.
+start = s.index("let actx=null, cur=null; const bufs={};")
+end = s.index("const ICON_PLAY=")
+s = s[:start] + r"""let cur=null; const players={};
+function player(id){ if(!players[id]){ const a=new Audio(); a.preload='auto'; a.src='audio/'+id+'.mp3'; players[id]=a } return players[id] }
+function unlockAudio(id){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback' }catch(e){}
+  if(!id||!hasAudio(id)) return;
+  const a=player(id); if(a._unlocked) return;
+  // play muted inside the tap so the browser lets this player start later on its own
+  a._unlocked=true; a.muted=true;
+  const p=a.play(); if(p&&p.then) p.then(()=>{ if(!cur||cur.a!==a){ a.pause(); a.muted=false } }).catch(()=>{ a._unlocked=false; a.muted=false });
+}
+function loadAudio(id){ const a=player(id); if(a.readyState<1) a.load(); return Promise.resolve(a) }
+function stopAudio(){ if(cur){ const c=cur; cur=null; try{ c.a.pause() }catch(e){} c.done&&c.done() } }
+function playSegment(me,a,t0,t1){
+  return new Promise((res,rej)=>{
+    let raf=0, done=false;
+    const cleanup=()=>{ done=true; cancelAnimationFrame(raf); a.removeEventListener('timeupdate',tick); a.removeEventListener('ended',finish); a.removeEventListener('error',fail) };
+    const finish=()=>{ if(done) return; cleanup(); res() };
+    const fail=()=>{ if(done) return; cleanup(); rej(a.error||new Error('audio error')) };
+    const tick=()=>{ if(cur!==me){ finish(); return } if(!a.muted&&a.currentTime>=t1-0.04){ a.pause(); finish() } };
+    const loop=()=>{ tick(); if(!done) raf=requestAnimationFrame(loop) };
+    me.done=()=>{ try{ a.pause() }catch(e){} finish() };
+    a.addEventListener('timeupdate',tick); a.addEventListener('ended',finish); a.addEventListener('error',fail);
+    const go=p=>{ if(p&&p.catch) p.catch(err=>{ if(!done){ cleanup(); rej(err) } }); raf=requestAnimationFrame(loop) };
+    if(a.readyState>=1){ a.muted=false; try{ a.currentTime=t0 }catch(e){} go(a.play()) }
+    else{ // not loaded yet: start (muted) right away so the tap still counts, then jump to the ayah
+      a.muted=true; go(a.play());
+      a.addEventListener('loadedmetadata',()=>{ if(done) return; a.addEventListener('seeked',()=>{ if(!done) a.muted=false },{once:true}); try{ a.currentTime=t0 }catch(e){ a.muted=false } },{once:true});
+    }
+  });
+}
+async function playRange(id,a0,a1,{times=1,onState}={}){
+  stopAudio(); if(!hasAudio(id)) return;
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback' }catch(e){}
+  const a=player(id), T=AUDIO_TIMES[id], me={a,done:null}; cur=me; onState&&onState(true);
+  try{
+    for(let r=0;r<times&&cur===me;r++){
+      for(let k=a0;k<=a1&&cur===me;k++) await playSegment(me,a,T[k],T[k+1]);
+      if(r<times-1&&cur===me) await new Promise(res=>{ me.done=res; setTimeout(res,700) });
+    }
+  }catch(e){
+    if(cur===me) toast(e&&e.name==='NotAllowedError'?'Tap Listen to hear the recitation.':'Could not play the recitation. Check your connection and try again.');
+  }finally{ if(cur===me){ cur=null; try{ a.pause() }catch(e){} } onState&&onState(false) }
+}
+""" + s[end:]
+s = rep(s, "  unlockAudio(); if(hasAudio(id)) loadAudio(id).catch(()=>{});", "  unlockAudio(id);")
+
 # ---- 4. Styles for the tajweed results
 s = rep(s, ".toast{", """.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px;text-align:left}
 .issues li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
