@@ -357,8 +357,8 @@ def compare_sifat(ref: Reference, model_sifat: list, lang: str = "en") -> list[I
                     continue      # other letters are always light; the model's guess there is noise
                 if attr == "tafkheem_or_taqeeq" and base in HEAVY_LETTERS and got.text != "moraqaq":
                     continue      # degrees of heaviness are too fine to judge from a phone recording
-                if attr == "ghonna" and base not in NASAL:
-                    continue
+                if attr == "ghonna" and base not in (P.noon_mokhfah, P.meem_mokhfah):
+                    continue      # held ghunnah (doubled ن/م) is measured by length above; a plain ن/م is not a ghunnah point
                 letter = name(base)
                 w = ref.ph_to_word[min(starts[ei], len(ref.ph_to_word) - 1)]
                 issues.append(Issue(w, attr if attr != "tafkheem_or_taqeeq" else "tafkheem",
