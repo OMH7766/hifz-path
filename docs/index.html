@@ -230,6 +230,7 @@ select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 
 .issues .iw{font-size:22px;line-height:1.8;color:var(--bad)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;font-size:14px}
 .note{font-size:13px;color:var(--muted)}
+.note.fn{max-width:60ch;margin:0 auto;text-align:left}
 .empty{text-align:center;padding:24px 8px;color:var(--muted)}
 .brand{white-space:nowrap}
 @media (max-width:359px){.brand svg{display:none}}
@@ -333,7 +334,7 @@ try{const raw=localStorage.getItem('hifz-path');if(raw)st=Object.assign(DEF(),JS
 if(!st.lang) st.lang=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en';
 /* ---------- language: English text is the key; Spanish (es) translations below ---------- */
 const EN={
-  'CREDITS':'Text: Uthmani script from The Noble Qurʾan Encyclopedia; English: Saheeh International; Spanish: Muhammad Isa García; transliteration: Tanzil. Recitation: Mishary Rashid Alafasy (Al-Fatihah and Juz ʿAmma), from versebyversequran.com via QuranHub. Tajweed checking: the Quran Muaalem model by obadx (QML licence).'
+  'CREDITS':'Text: Uthmani script from The Noble Qurʾan Encyclopedia; English: Saheeh International; Spanish: Muhammad Isa García, QuranEnc edition 1.0.2 (The Noble Qurʾan Encyclopedia, quranenc.com); transliteration: Tanzil. Recitation: Mishary Rashid Alafasy (Al-Fatihah and Juz ʿAmma), from versebyversequran.com via QuranHub. Tajweed checking: the Quran Muaalem model by obadx (QML licence).'
 };
 const ES={
   'Path':'Ruta','Review':'Repaso','Surahs':'Suras','Progress':'Progreso',
@@ -368,7 +369,7 @@ const ES={
   'Settings':'Ajustes','Language':'Idioma','Daily goal':'Meta diaria',' · light':' · ligera',' · steady':' · constante',' · serious':' · seria',' · intense':' · intensa',
   'Play each new ayah automatically':'Reproducir cada aleya nueva automáticamente','Show transliteration':'Mostrar transliteración','Show meaning':'Mostrar significado',
   'Reset all progress':'Borrar todo el progreso','Erase everything?':'¿Borrar todo?','Cancel':'Cancelar','Erase':'Borrar','Reset':'Restablecer','Progress erased':'Progreso borrado',
-  'CREDITS':'Texto: escritura uthmani de The Noble Qurʾan Encyclopedia; inglés: Saheeh International; español: Muhammad Isa García; transliteración: Tanzil. Recitación: Mishary Rashid Alafasy (Al-Fatiha y Yuz ʿAmma), de versebyversequran.com vía QuranHub. Revisión de taywid: el modelo Quran Muaalem de obadx (licencia QML).',
+  'CREDITS':'Texto: escritura uthmani de The Noble Qurʾan Encyclopedia; inglés: Saheeh International; español: traducción de Muhammad Isa García, versión 1.0.2 de QuranEnc (La Noble Enciclopedia del Corán, quranenc.com); transliteración: Tanzil. Recitación: Mishary Rashid Alafasy (Al-Fatiha y Yuz ʿAmma), de versebyversequran.com vía QuranHub. Revisión de taywid: el modelo Quran Muaalem de obadx (licencia QML).',
   'Hifz Path is free, has no ads, and keeps your progress on this device.':'Hifz Path es gratis, no tiene anuncios y guarda tu progreso en este dispositivo.',
   'Tajweed feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified Quran teacher.':'Las correcciones de taywid vienen de un modelo de IA y pueden equivocarse. Son una ayuda, no sustituyen a un maestro de Corán cualificado.',
   'Could not load the text. Check your connection and try again.':'No se pudo cargar el texto. Revisa tu conexión e inténtalo de nuevo.',
@@ -914,7 +915,7 @@ function renderEx(){
       playRange(ex.id,ex.a,ex.a,{times:mode==='rep'?3:1,auto:!!auto,onState:on=>{playing=on?mode:(playing===mode?null:playing);if(L&&L.q[L.i]===ex)draw()}}); };
     const draw=()=>{
       body.innerHTML=`<div class="q-kind">${t('New ayah')} · ${meta(ex.id,ex.a)}</div><div class="q-title">${t('Read it aloud, slowly, until it flows')}</div>
-      <div class="ayah ar">${ayahHTML(ex.id,ex.a,{hideFrom:hide})}</div>${tl}${en}
+      <div class="ayah ar">${ayahHTML(ex.id,ex.a,{hideFrom:hide})}</div>${tl}${en}${st.showEn&&st.lang==='es'&&v[4]?`<p class="note fn">${esc(v[4])}</p>`:''}
       <div class="tools">${audio?`<button class="pill play ${playing==='one'?'on':''}" id="pl1">${playing==='one'?ICON_PAUSE+t('Stop'):ICON_PLAY+t('Listen')}</button><button class="pill play ${playing==='rep'?'on':''}" id="pl3">${playing==='rep'?ICON_PAUSE+t('Stop'):ICON_PLAY+t('Repeat 3×')}</button>`:''}<button class="pill counter" id="rep">${t('Recited {n} / 3',{n:reps})}</button><button class="pill" id="hide">${hide===null?t('Hide words to test yourself'):hide===0?t('Show all words'):t('Hide more words')}</button>${audio?'':`<a class="pill link" href="https://quran.com/${ex.id}/${ex.a+1}" target="_blank" rel="noopener">${t('Listen on Quran.com')}</a>`}</div>
       <p class="note" style="text-align:center">${audio?t('Listen, then recite along with the reciter. Repeat each ayah at least three times, then hide words from the end and recite the missing part from memory.'):t('Recitation audio for this surah is not in the app yet. Repeat each ayah at least three times, then hide words from the end and recite the missing part from memory.')}</p>`;
       body.querySelector('#rep').onclick=()=>{reps++;draw()};

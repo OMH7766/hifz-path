@@ -56,7 +56,7 @@ To run the tajweed server locally, see `server/README.md`, then put `http://loca
 ## Sources and licences
 
 - **Quran text:** Uthmani script from The Noble Qurʾan Encyclopedia (quranenc.com), English translation by Saheeh
-  International, Spanish translation by Muhammad Isa García (via Tanzil.net), transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
+  International, Spanish translation by Muhammad Isa García (QuranEnc edition 1.0.2, from the [QuranEnc API](https://quranenc.com/en/home), with the translator's footnotes), transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
   package (CC BY-SA 4.0, see `docs/s/LICENSE-quran-json.txt`).
 - **Recitation:** Mishary Rashid Alafasy, from versebyversequran.com via
   [QuranHub](https://github.com/QuranHub/quran-audio-hafs-alafasy). Check versebyversequran.com's licence terms
