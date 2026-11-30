@@ -804,7 +804,7 @@ function renderRecallTajweed(ex,v){
     return `<p class="score">${plural(list.length,'{n} thing to check','{n} things to check')}</p><ul class="issues">${list.map(i=>`<li><span class="ar iw">${esc(result.words[i.word].text)}</span><span>${arInline(esc(i.message))}</span></li>`).join('')}</ul>`;
   };
   const draw=()=>{
-    const ay=result?ws.map((w,i)=>`<span class="w ${result.words[i]&&result.words[i].ok?'good':'miss'}">${esc(w)}</span>`).join(' ')+anum:(revealed?ayahHTML(ex.id,ex.a):hiddenAyah);
+    const ay=result?ws.map((w,i)=>`<span class="w ${result.same_ayah&&result.words[i]&&result.words[i].ok?'good':'miss'}">${esc(w)}</span>`).join(' ')+anum:(revealed?ayahHTML(ex.id,ex.a):hiddenAyah);
     body.innerHTML=`<div class="q-kind">${t('Recite aloud')} · ${meta(ex.id,ex.a)}</div><div class="q-title">${result?t('Your tajweed check'):t('Recite the whole ayah from memory')}</div>
       ${!result&&st.showEn?`<p class="en">“${esc(mean(v))}”</p>`:''}
       <div class="ayah ar" id="rc">${ay}</div>
