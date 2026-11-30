@@ -1,5 +1,5 @@
 // Offline support: the app shell is refreshed from the network when online; surah text is cached once used. Audio is left to the browser.
-const SHELL = 'hifz-shell-v4';
+const SHELL = 'hifz-shell-v5';
 const DATA = 'hifz-data';
 const SHELL_FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 

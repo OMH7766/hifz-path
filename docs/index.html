@@ -58,6 +58,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand svg{width:26px;height:26px}
 .chip{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:999px;background:var(--sunk);font-size:14px}
 .chip svg{width:16px;height:16px}
+.chip.lang{border:0;cursor:pointer;color:var(--ink);font-size:13px;letter-spacing:.04em}
 .chip.snd{border:0;cursor:pointer;color:var(--ink)}
 .chip.snd.off,.x.snd.off{color:var(--muted)}
 .x.snd{color:var(--ink)}
@@ -230,7 +231,9 @@ select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;font-size:14px}
 .note{font-size:13px;color:var(--muted)}
 .empty{text-align:center;padding:24px 8px;color:var(--muted)}
-@media (max-width:420px){.ayah{font-size:26px}.opts.words{grid-template-columns:1fr 1fr}.unit-head .uname{font-size:22px}.srow{grid-template-columns:minmax(0,1fr) 80px 40px}}
+.brand{white-space:nowrap}
+@media (max-width:359px){.brand svg{display:none}}
+@media (max-width:420px){.top .wrap{gap:6px}.brand{font-size:15px;gap:6px}.chip{padding:5px 8px}.ayah{font-size:26px}.opts.words{grid-template-columns:1fr 1fr}.unit-head .uname{font-size:22px}.srow{grid-template-columns:minmax(0,1fr) 80px 40px}}
 </style>
 </head>
 <body>
@@ -238,6 +241,7 @@ select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 
 
 <header class="top"><div class="wrap">
   <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="20" width="60" height="60" rx="6" fill="var(--lapis)"/><rect x="20" y="20" width="60" height="60" rx="6" fill="var(--lapis)" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="15" fill="var(--gold-fill)"/></svg>Hifz Path</div>
+  <button class="chip lang" id="c-lang" type="button"></button>
   <button class="chip snd" id="c-sound" type="button"></button>
   <span class="chip hot" id="c-streak" title="Day streak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 7-8 7-13z"/></svg><span>0</span></span>
   <span class="chip" id="c-xp" title="Total XP"><svg viewBox="0 0 24 24" fill="var(--gold-fill)" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z"/></svg><span>0</span></span>
@@ -553,9 +557,14 @@ function renderSound(){
 }
 function toggleSound(){ st.soundOff=!st.soundOff; save(); if(st.soundOff) stopAudio(); renderSound(); toast(t(st.soundOff?'Sound off':'Sound on')) }
 document.getElementById('c-sound').onclick=toggleSound;
+document.getElementById('c-lang').onclick=()=>{ st.lang=st.lang==='es'?'en':'es'; save(); applyStatic(); renderSound(); renderAll(); toast(st.lang==='es'?'Español':'English') };
 document.getElementById('lx-sound').onclick=toggleSound;
 function applyStatic(){
   document.documentElement.lang=st.lang;
+  const lb=document.getElementById('c-lang');   // shows the language you switch TO
+  lb.textContent=st.lang==='es'?'EN':'ES';
+  lb.setAttribute('aria-label',st.lang==='es'?'Switch to English':'Cambiar a español');
+  lb.title=lb.getAttribute('aria-label');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.getElementById('c-streak').title=t('Day streak');
   document.getElementById('c-xp').title=t('Total XP');
