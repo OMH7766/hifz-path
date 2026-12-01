@@ -42,6 +42,10 @@ async function checkApp(browser, locale) {
   await page.route('**/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.HIFZ_CONFIG={tajweedApi:""}' }));
   await page.goto(URL); await page.waitForTimeout(800);
   ok(await page.evaluate(() => st.lang) === tag, `[${tag}] starts in the phone's language`);
+  ok(await page.isVisible('.lang-pick') && await page.evaluate(() => document.querySelector('.lang-opt[aria-checked="true"]').dataset.l) === tag, `[${tag}] first screen: choose a language, phone's language preselected`);
+  await page.click('.lang-opt[data-l="fr"]'); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => st.lang) === 'fr' && (await page.textContent('#au-lang-go')).includes('Continuer'), `[${tag}] tapping a language switches the screen to it`);
+  await page.click(`.lang-opt[data-l="${tag}"]`); await page.waitForTimeout(300); await page.click('#au-lang-go'); await page.waitForTimeout(200);
   ok(await page.isVisible('#auth'), `[${tag}] login screen opens on first launch`);
   await page.click('#au-guest'); await page.waitForTimeout(500);
   ok(!(await page.isVisible('#auth')) && await page.evaluate(() => st.authChoice === 'guest'), `[${tag}] "continue without an account" works`);
