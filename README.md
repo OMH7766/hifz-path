@@ -14,7 +14,7 @@ No ads, no account: progress stays on your device.
   ghunnah, qalqalah and heavy/light letters, on the exact word.
 - **Spaced review:** each ayah comes back after 1, 2, 4, 8, 16, 32… days, sooner if you miss it.
 - **Streaks, XP and a daily goal**, and it works offline once a surah has been opened.
-- **English or Spanish (Español):** the interface, the meaning of each ayah and the tajweed notes. It starts in Spanish when the phone is set to Spanish; change it under Progress → Settings.
+- **English, Español, Français or العربية:** the interface, the meaning of each ayah and the tajweed notes. It starts in the phone's language; change it with the language button at the top. Arabic mode is right-to-left and shows At-Tafsir Al-Muyassar under each ayah.
 - **Sound you control:** recitation plays even when an iPhone is on silent; tap the speaker icon at the top to mute.
 
 > Tajweed feedback comes from an AI model and can be wrong. It is an aid, not a replacement for a qualified
@@ -25,7 +25,8 @@ No ads, no account: progress stays on your device.
 | Folder | What it is |
 |---|---|
 | `docs/` | The web app, served by GitHub Pages. Plain HTML, CSS and JavaScript, no build step needed to run it. |
-| `docs/s/` | Quran text, one JSON file per surah: `[arabic, transliteration, english, spanish]` for each ayah. |
+| `docs/s/` | Quran text, one JSON file per surah: `[arabic, transliteration, english]` for each ayah. |
+| `docs/m/es`, `docs/m/fr`, `docs/m/ar` | Meanings per language, one file per surah: `[text, footnote]` for each ayah. |
 | `docs/audio/` | Recitation audio, one MP3 per surah; ayah start times are inside `index.html`. |
 | `docs/config.js` | The address of the tajweed server. |
 | `server/` | The tajweed server: FastAPI + the Quran Muaalem model, deployed as a Hugging Face Space. |
@@ -63,7 +64,7 @@ and `language-en` / `language-es`. Recordings are sent to the tajweed server onl
 ## Sources and licences
 
 - **Quran text:** Uthmani script from The Noble Qurʾan Encyclopedia (quranenc.com), English translation by Saheeh
-  International, Spanish translation by Muhammad Isa García (QuranEnc edition 1.0.2, from the [QuranEnc API](https://quranenc.com/en/home), with the translator's footnotes), transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
+  International, Spanish translation by Muhammad Isa García (QuranEnc edition 1.0.2) and French translation by Rachid Maach (QuranEnc edition 1.0.3), both with the translators' footnotes, and At-Tafsir Al-Muyassar (King Fahd Complex) for Arabic, all from the [QuranEnc API](https://quranenc.com/en/home), transliteration from Tanzil.net, through the [`quran-json`](https://github.com/risan/quran-json)
   package (CC BY-SA 4.0, see `docs/s/LICENSE-quran-json.txt`).
 - **Recitation:** Mishary Rashid Alafasy, from versebyversequran.com via
   [QuranHub](https://github.com/QuranHub/quran-audio-hafs-alafasy). Check versebyversequran.com's licence terms

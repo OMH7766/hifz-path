@@ -50,11 +50,11 @@ def warm_up():
 
 
 ERRORS = {
-    "unreadable": {"en": "Could not read the recording. Try recording again.", "es": "No se pudo leer la grabación. Intenta grabar de nuevo."},
-    "no_ayah": {"en": "That surah and ayah do not exist.", "es": "Esa sura y aleya no existen."},
-    "too_long": {"en": "The recording is too long.", "es": "La grabación es demasiado larga."},
-    "too_short": {"en": "The recording is too short. Recite the whole ayah.", "es": "La grabación es muy corta. Recita la aleya completa."},
-    "silent": {"en": "The recording is silent. Check your microphone.", "es": "La grabación no tiene sonido. Revisa tu micrófono."},
+    "unreadable": {"en": "Could not read the recording. Try recording again.", "es": "No se pudo leer la grabación. Intenta grabar de nuevo.", "fr": "Impossible de lire l'enregistrement. Réessayez d'enregistrer.", "ar": "تعذّرت قراءة التسجيل. حاول التسجيل مرة أخرى."},
+    "no_ayah": {"en": "That surah and ayah do not exist.", "es": "Esa sura y aleya no existen.", "fr": "Cette sourate ou ce verset n'existe pas.", "ar": "هذه السورة أو الآية غير موجودة."},
+    "too_long": {"en": "The recording is too long.", "es": "La grabación es demasiado larga.", "fr": "L'enregistrement est trop long.", "ar": "التسجيل طويل جدًا."},
+    "too_short": {"en": "The recording is too short. Recite the whole ayah.", "es": "La grabación es muy corta. Recita la aleya completa.", "fr": "L'enregistrement est trop court. Récitez tout le verset.", "ar": "التسجيل قصير جدًا. اقرأ الآية كاملة."},
+    "silent": {"en": "The recording is silent. Check your microphone.", "es": "La grabación no tiene sonido. Revisa tu micrófono.", "fr": "L'enregistrement est silencieux. Vérifiez votre micro.", "ar": "التسجيل صامت. تحقّق من الميكروفون."},
 }
 
 
@@ -85,7 +85,7 @@ def health():
 
 @app.post("/check")
 async def check(audio: UploadFile = File(...), surah: int = Form(...), ayah: int = Form(...), lang: str = Form("en")):
-    lang = lang if lang in ("en", "es") else "en"
+    lang = lang if lang in ("en", "es", "fr", "ar") else "en"
     if not (1 <= surah <= 114) or not (1 <= ayah <= AYAH_COUNTS[surah - 1]):
         fail(400, "no_ayah", lang)
     data = await audio.read()

@@ -19,10 +19,14 @@ function checkData() {
     const vs = JSON.parse(fs.readFileSync(path.join(DOCS, 's', row[0] + '.json'), 'utf8'));
     total += vs.length;
     if (vs.length !== row[4]) bad.push(`${row[0]}: ${vs.length} ayah, index says ${row[4]}`);
-    vs.forEach((v, i) => { if (!v[0] || !v[1] || !v[2] || !v[3]) bad.push(`${row[0]}:${i + 1} missing a field`); });
+    vs.forEach((v, i) => { if (!v[0] || !v[1] || !v[2]) bad.push(`${row[0]}:${i + 1} missing a field`); });
+    for (const lang of ['es', 'fr', 'ar']) {
+      const m = JSON.parse(fs.readFileSync(path.join(DOCS, 'm', lang, row[0] + '.json'), 'utf8'));
+      if (m.length !== vs.length || m.some(x => !x[0])) bad.push(`${row[0]}: ${lang} meanings incomplete`);
+    }
   }
   ok(total === 6236, 'all 6236 ayah present', String(total));
-  ok(bad.length === 0, 'every ayah has Arabic, transliteration, English and Spanish', bad.slice(0, 3).join('; '));
+  ok(bad.length === 0, 'every ayah has Arabic, transliteration, English, and Spanish/French/Arabic meanings', bad.slice(0, 3).join('; '));
   const audioBad = Object.entries(times).filter(([id, t]) => t.length - 1 !== idx[id - 1][4] || !fs.existsSync(path.join(DOCS, 'audio', id + '.mp3')));
   ok(audioBad.length === 0, `audio timings and files for ${Object.keys(times).length} surahs`, audioBad.map(a => a[0]).join(','));
 }
@@ -39,11 +43,12 @@ async function checkApp(browser, locale) {
   ok(await page.evaluate(() => st.lang) === tag, `[${tag}] starts in the phone's language`);
   for (const v of ['review', 'library', 'progress', 'path']) { await page.click(`[data-v=${v}]`); await page.waitForTimeout(150); }
   ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `[${tag}] no sideways scrolling on a phone`);
-  if (tag === 'es') {
+  if (tag !== 'en') {
     const text = await page.evaluate(() => document.body.innerText);
-    const english = text.split('\n').filter(l => /\b(the|your|Tap|Listen|Review|Start|Continue|Settings|memorized|lesson)\b/.test(l) && !/Al-|An-|At-|Ash-|Ad-|Az-|Hifz Path|Saheeh|Encyclopedia|Quran/.test(l));
-    ok(english.length === 0, '[es] no English left on screen', english.slice(0, 2).join(' | '));
+    const english = text.split('\n').filter(l => /\b(the|your|Tap|Listen|Review|Start|Continue|Settings|memorized|lesson|ayahs?)\b/.test(l) && !/Al-|An-|At-|Ash-|Ad-|Az-|Hifz Path|Saheeh|Encyclopedia|Quran|GoatCounter|QuranHub|obadx|Muaalem|Tanzil|versebyverse/.test(l));
+    ok(english.length === 0, `[${tag}] no English left on screen`, english.slice(0, 2).join(' | '));
   }
+  ok((await page.evaluate(() => document.documentElement.dir)) === (tag === 'ar' ? 'rtl' : 'ltr'), `[${tag}] text direction is ${tag === 'ar' ? 'right-to-left' : 'left-to-right'}`);
   // a full lesson: Al-Ikhlas, answering whatever is first, checking ourselves on the recite step
   await page.click('.node[data-s="112"][data-c="0"]'); await page.waitForTimeout(1200);
   ok(await page.evaluate(() => !!cur && !cur.a.paused), `[${tag}] new ayah plays automatically`);
@@ -68,8 +73,9 @@ async function checkApp(browser, locale) {
   await page.click('#tst'); await page.waitForTimeout(700);
   const at = await page.evaluate(() => au.currentTime), start = await page.evaluate(() => AUDIO_TIMES[112][1]);
   ok(at > start && at < start + 1.5, `[${tag}] audio jumps to the right ayah`, `${at.toFixed(2)}s, ayah starts ${start}s`);
-  await page.click('#c-lang'); await page.waitForTimeout(150);
-  ok(await page.evaluate(() => st.lang) !== tag, `[${tag}] language button switches language`);
+  const other = tag === 'en' ? 'fr' : 'en';
+  await page.click('#c-lang'); await page.click(`#lang-menu [data-l=${other}]`); await page.waitForTimeout(400);
+  ok(await page.evaluate(() => st.lang) === other, `[${tag}] language menu switches language`);
   ok(errors.length === 0, `[${tag}] no JavaScript errors`, errors.slice(0, 3).join(' | '));
   await page.close();
 }
@@ -103,7 +109,7 @@ async function checkServer() {
   const server = spawn('node', [path.join(__dirname, 'serve.js'), DOCS, String(PORT)], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 800));
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  try { await checkApp(browser, 'en-US'); await checkApp(browser, 'es-ES'); }
+  try { for (const loc of ['en-US', 'es-ES', 'fr-FR', 'ar-SA']) await checkApp(browser, loc); }
   catch (e) { ok(false, 'browser test ran to the end', e.message.split('\n')[0]); }
   await browser.close(); server.kill();
   if (!process.env.SKIP_SERVER) await checkServer();

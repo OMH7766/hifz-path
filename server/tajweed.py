@@ -190,6 +190,10 @@ class Issue:
 
 
 def counts(n: int, lang: str = "en") -> str:
+    if lang == "ar" and n == 2:
+        return "حركتان"            # Arabic dual
+    if lang == "ar" and n > 10:
+        return f"{n} حركة"
     return msg(lang, "count" if n == 1 else "counts", n=n)
 
 # Messages shown to the learner, in English and Spanish. Placeholders are filled with str.format.
@@ -230,8 +234,50 @@ MESSAGES = {
         "sifa": "La letra {l} sonó {got}, debería ser {want}.",
         "notice": "Estas correcciones vienen de un modelo de IA y pueden equivocarse. Son una ayuda, no sustituyen a un maestro de Corán cualificado.",
     },
+    "fr": {
+        "count": "{n} temps", "counts": "{n} temps",
+        "madd_short": "Madd trop court : tenu {got}, il en faut {want}.",
+        "madd_long": "Madd trop long : tenu {got}, il en faut {want}.",
+        "ghunnah_short": "Ghunna sur {l} trop courte : tenez le son nasal environ 2 temps.",
+        "shaddah_missing": "Chadda sur {l} non tenue : la lettre doit être doublée.",
+        "shaddah_extra": "{l} doublée alors qu'elle doit être simple.",
+        "vowel_wrong": "Mauvaise voyelle sur {l} : entendu {got}, il faut {want}.",
+        "vowel_missing": "Voyelle manquante sur {l} : il faut une {want}.",
+        "vowel_extra": "Voyelle en trop sur {l} : elle doit porter un soukoun.",
+        "qalqalah_missing": "Qalqala manquante sur {l} : donnez-lui un léger rebond.",
+        "qalqalah_extra": "Pas de qalqala sur {l} ici.",
+        "letter": "Entendu {got} au lieu de {want}. Vérifiez le point d'articulation de la lettre (makhraj).",
+        "missing": "Son manquant : {want}.",
+        "extra": "Son en trop : {got}.",
+        "sifa": "La lettre {l} a sonné {got}, elle doit être {want}.",
+        "notice": "Ces remarques viennent d'un modèle d'IA et peuvent se tromper. C'est une aide, qui ne remplace pas un enseignant de Coran qualifié.",
+    },
+    "ar": {
+        "count": "حركة واحدة", "counts": "{n} حركات",
+        "madd_short": "المدّ قصير: مددته {got}، والمطلوب {want}.",
+        "madd_long": "المدّ طويل: مددته {got}، والمطلوب {want}.",
+        "ghunnah_short": "الغنّة في {l} قصيرة: أطِل الصوت الأنفي نحو حركتين.",
+        "shaddah_missing": "الشدّة على {l} لم تُعطَ حقها: يجب تضعيف الحرف.",
+        "shaddah_extra": "ضُعِّف حرف {l} وهو غير مشدّد.",
+        "vowel_wrong": "حركة خاطئة على {l}: سُمعت {got}، والصواب {want}.",
+        "vowel_missing": "سقطت الحركة على {l}: الصواب {want}.",
+        "vowel_extra": "حركة زائدة على {l}: الصواب السكون.",
+        "qalqalah_missing": "لا قلقلة في {l}: أعطِها نبرة خفيفة.",
+        "qalqalah_extra": "لا قلقلة في {l} هنا.",
+        "letter": "سُمع {got} بدل {want}. انتبه لمخرج الحرف.",
+        "missing": "صوت ساقط: {want}.",
+        "extra": "صوت زائد: {got}.",
+        "sifa": "حرف {l} جاء {got}، والصواب {want}.",
+        "notice": "ملاحظات التجويد صادرة عن نموذج ذكاء اصطناعي وقد تخطئ. هي وسيلة مساعدة، ولا تغني عن معلّم قرآن متقن مُجاز.",
+    },
 }
 VOWEL_NAMES_ES = {"fatha": "fatha", "damma": "damma", "kasra": "kasra", "fatha with imala": "fatha con imala", "shortened damma": "damma abreviada"}
+VOWEL_NAMES_FR = {"fatha": "fatha", "damma": "damma", "kasra": "kasra", "fatha with imala": "fatha avec imala", "shortened damma": "damma abrégée"}
+VOWEL_NAMES_AR = {"fatha": "الفتحة", "damma": "الضمة", "kasra": "الكسرة", "fatha with imala": "الفتحة الممالة", "shortened damma": "الضمة المختلسة"}
+SIFA_LABELS_FR = {"heavy (tafkheem)": "lourde (tafkhim)", "light (tarqeeq)": "légère (tarqiq)", "slightly heavy": "un peu lourde",
+                  "with ghunnah": "avec ghunna", "without ghunnah": "sans ghunna", "with qalqalah": "avec qalqala", "without qalqalah": "sans qalqala"}
+SIFA_LABELS_AR = {"heavy (tafkheem)": "مفخّمًا", "light (tarqeeq)": "مرقّقًا", "slightly heavy": "مفخّمًا قليلًا",
+                  "with ghunnah": "بغنّة", "without ghunnah": "بلا غنّة", "with qalqalah": "بقلقلة", "without qalqalah": "بلا قلقلة"}
 SIFA_LABELS_ES = {"heavy (tafkheem)": "pesada (tafjim)", "light (tarqeeq)": "ligera (tarqiq)", "slightly heavy": "algo pesada",
                   "with ghunnah": "con gunna", "without ghunnah": "sin gunna", "with qalqalah": "con qalqala", "without qalqalah": "sin qalqala"}
 
@@ -243,11 +289,11 @@ def msg(lang: str, key: str, **kw) -> str:
 
 def vname(lang: str, v: str) -> str:
     n = VOWEL_NAMES.get(v, v)
-    return VOWEL_NAMES_ES.get(n, n) if lang == "es" else n
+    return {"es": VOWEL_NAMES_ES, "fr": VOWEL_NAMES_FR, "ar": VOWEL_NAMES_AR}.get(lang, {}).get(n, n)
 
 
 def slabel(lang: str, label: str) -> str:
-    return SIFA_LABELS_ES.get(label, label) if lang == "es" else label
+    return {"es": SIFA_LABELS_ES, "fr": SIFA_LABELS_FR, "ar": SIFA_LABELS_AR}.get(lang, {}).get(label, label)
 
 
 def name(ch: str) -> str:
