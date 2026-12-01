@@ -1,0 +1,16 @@
+{
+  "name": "hifz-path",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hifz Path native apps (Android and iOS) built with Capacitor around the web app in docs/",
+  "scripts": {
+    "sync": "cap sync",
+    "android:build": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/ios": "^6.2.4"
+  }
+}

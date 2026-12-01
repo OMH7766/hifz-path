@@ -3,3 +3,12 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+ios/App/Pods/
+ios/App/build/
+*.keystore
+*.jks

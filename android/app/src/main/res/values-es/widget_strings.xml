@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Aleya para ti</string>
+    <string name="widget_description">Una aleya diaria para memorizar, con el motivo y su significado.</string>
+    <string name="widget_empty">Abre Hifz Path una vez para ver tu aleya aquí.</string>
+    <string name="widget_empty_arabic" translatable="false">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</string>
+</resources>

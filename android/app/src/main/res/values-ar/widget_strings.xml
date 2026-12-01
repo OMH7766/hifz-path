@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">آية لك</string>
+    <string name="widget_description">آية يومية للحفظ، مع سبب اختيارها وتفسيرها.</string>
+    <string name="widget_empty">افتح Hifz Path مرة واحدة لتظهر آيتك هنا.</string>
+    <string name="widget_empty_arabic" translatable="false">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</string>
+</resources>

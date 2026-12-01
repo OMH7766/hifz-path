@@ -55,6 +55,24 @@ inside a surah's audio file, which Python's `http.server` does not support.
 
 To run the tajweed server locally, see `server/README.md`, then put `http://localhost:7860` in `docs/config.js`.
 
+## Android app and home-screen widget
+
+`android/` is a Capacitor project that wraps the web app in `docs/` and adds an **"Ayah for you" home-screen
+widget**: one ayah (due for review, else the newest learned, else the next on the path), why it was chosen, and its
+meaning. The web app sends it to the widget through the `HifzWidget` plugin
+(`android/app/src/main/java/com/hifzpath/app/`); tapping the widget opens the app on that ayah.
+
+```bash
+npm install
+npx cap sync android                      # copy docs/ into the app
+cd android && ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest               # widget tests (Robolectric)
+```
+
+Needs JDK 17+ and the Android SDK (platform 34, build-tools 34). In the app, sign-in is by email only for now:
+Google blocks its sign-in pop-up inside apps. The Amiri Quran font in the widget is under the SIL Open Font
+License (`android/licenses/`).
+
 ## Accounts, privacy and usage counts
 
 Signing in is optional. Without an account, progress stays on the learner's device. With an account (Google or

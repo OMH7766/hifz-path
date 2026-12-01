@@ -1,0 +1,7 @@
+{
+  "appId": "com.hifzpath.app",
+  "appName": "Hifz Path",
+  "webDir": "docs",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

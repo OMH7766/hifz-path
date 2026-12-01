@@ -759,6 +759,8 @@ function authErr(e){
   return t('Something went wrong. Try again.');
 }
 const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.3-4.7 7l7.3 5.7c4.3-4 7.2-9.9 7.2-17.2z"/><path fill="#FBBC05" d="M10.4 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.7c-2.1 1.4-4.8 2.3-8.6 2.3-6.3 0-11.7-4.1-13.6-9.9l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+// Google blocks its sign-in pop-up inside apps, so the native apps offer email sign-in only (for now)
+const isNativeApp=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 let authMode='start', authSignup=false;
 function showAuth(){ authMode=st.langChosen?'start':'lang'; document.getElementById('auth').hidden=false; renderAuth() }
 function closeAuth(){ document.getElementById('auth').hidden=true; renderAll(); if(!st.tourDone) setTimeout(startTour,300) }
@@ -780,11 +782,11 @@ function renderAuth(){
   }
   if(authMode==='start'){
     m.innerHTML=`<div class="auth-hero"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="19" y="19" width="62" height="62" rx="7" fill="var(--lapis)"/><rect x="19" y="19" width="62" height="62" rx="7" fill="var(--lapis)" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="15" fill="var(--gold-fill)"/></svg><h1>${t('Keep your progress on every device')}</h1><p>${t('Sign in so your progress is saved to your account. You can also use the app without one.')}</p></div>
-      <button class="btn wide google" id="au-google" type="button">${G_ICON}${t('Continue with Google')}</button>
+      ${isNativeApp()?'':`<button class="btn wide google" id="au-google" type="button">${G_ICON}${t('Continue with Google')}</button>`}
       <button class="btn wide" id="au-email" type="button">${t('Continue with email')}</button>
       <button class="auth-link" id="au-guest" type="button">${t('Continue without an account')}</button>
       <p class="auth-note">${t('Without an account, your progress stays on this device only.')} ${t('Your account stores your email and your progress with Google Firebase, only to sync it between your devices.')}</p>`;
-    m.querySelector('#au-google').onclick=async()=>{
+    if(m.querySelector('#au-google')) m.querySelector('#au-google').onclick=async()=>{
       if(!fb){ toast(t('Sign-in is not available right now. Check your connection, or continue without an account.')); return }
       try{ await fb.auth().signInWithPopup(new fb.auth.GoogleAuthProvider()); authDone(t('Signed in. Your progress is saved to your account.')) }
       catch(e){ toast(authErr(e)) }
