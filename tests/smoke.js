@@ -38,9 +38,13 @@ async function checkApp(browser, locale) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
   await page.route('**/gc.zgo.at/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.goatcounter={count(){}}' })); // never send test visits to the real counter
+  await page.route('**/www.gstatic.com/**', r => r.fulfill({ contentType: 'application/javascript', body: '' })); // test without Firebase: guest mode must work without it
   await page.route('**/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.HIFZ_CONFIG={tajweedApi:""}' }));
   await page.goto(URL); await page.waitForTimeout(800);
   ok(await page.evaluate(() => st.lang) === tag, `[${tag}] starts in the phone's language`);
+  ok(await page.isVisible('#auth'), `[${tag}] login screen opens on first launch`);
+  await page.click('#au-guest'); await page.waitForTimeout(500);
+  ok(!(await page.isVisible('#auth')) && await page.evaluate(() => st.authChoice === 'guest'), `[${tag}] "continue without an account" works`);
   ok(await page.isVisible('#tour'), `[${tag}] introduction tour opens on first launch`);
   let steps = 0;
   while (await page.isVisible('#tour') && steps < 20) { await page.click('#tour-next'); steps++; await page.waitForTimeout(120); }
@@ -77,6 +81,14 @@ async function checkApp(browser, locale) {
   await page.click('#tst'); await page.waitForTimeout(700);
   const at = await page.evaluate(() => au.currentTime), start = await page.evaluate(() => AUDIO_TIMES[112][1]);
   ok(at > start && at < start + 1.5, `[${tag}] audio jumps to the right ayah`, `${at.toFixed(2)}s, ayah starts ${start}s`);
+  if (tag === 'en') {
+    const merged = await page.evaluate(() => mergeProgress(
+      { xp: 50, hist: { '2026-12-01': 20 }, lessons: { '1:0': { d: '2026-12-01' } }, ayahs: { '1:0': { b: 3, d: '2026-12-05' }, '1:1': { b: 2, d: '2026-12-03' } }, track: [1, 114], last: '2026-12-01', streak: 2, recits: { '1:0': 0.5 } },
+      { xp: 80, hist: { '2026-11-30': 30, '2026-12-01': 10 }, lessons: { '112:0': { d: '2026-11-30' } }, ayahs: { '1:0': { b: 2, d: '2026-12-02' }, '112:0': { b: 4, d: '2026-12-10' } }, track: [1, 112], last: '2026-11-30', streak: 5, recits: { '1:0': 0.9 } }));
+    ok(merged.xp === 80 && merged.hist['2026-12-01'] === 20 && merged.hist['2026-11-30'] === 30 && merged.lessons['1:0'] && merged.lessons['112:0']
+       && merged.ayahs['1:0'].b === 3 && merged.ayahs['112:0'] && merged.ayahs['1:1'] && merged.track.join() === '1,112,114' && merged.last === '2026-12-01' && merged.recits['1:0'] === 0.9,
+       '[en] merging two devices keeps everything learned on both');
+  }
   const other = tag === 'en' ? 'fr' : 'en';
   await page.click('#c-lang'); await page.click(`#lang-menu [data-l=${other}]`); await page.waitForTimeout(400);
   ok(await page.evaluate(() => st.lang) === other, `[${tag}] language menu switches language`);

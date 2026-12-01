@@ -29,6 +29,7 @@ No ads, no account: progress stays on your device.
 | `docs/m/es`, `docs/m/fr`, `docs/m/ar` | Meanings per language, one file per surah: `[text, footnote]` for each ayah. |
 | `docs/audio/` | Recitation audio, one MP3 per surah; ayah start times are inside `index.html`. |
 | `docs/config.js` | The address of the tajweed server. |
+| `firebase/firestore.rules` | Security rules for the progress database (paste into the Firebase console). |
 | `server/` | The tajweed server: FastAPI + the Quran Muaalem model, deployed as a Hugging Face Space. |
 
 ### How the tajweed check works
@@ -54,9 +55,12 @@ inside a surah's audio file, which Python's `http.server` does not support.
 
 To run the tajweed server locally, see `server/README.md`, then put `http://localhost:7860` in `docs/config.js`.
 
-## Privacy and usage counts
+## Accounts, privacy and usage counts
 
-Progress stays on the learner's device. Visits are counted with [GoatCounter](https://www.goatcounter.com)
+Signing in is optional. Without an account, progress stays on the learner's device. With an account (Google or
+email and password, through Firebase Authentication), progress is also saved in Firestore at `users/<user id>` and
+merged between devices, so nothing learned on either device is lost. Only the signed-in person can read or write
+their document: see `firebase/firestore.rules`. Accounts can be deleted from Progress → Settings. Visits are counted with [GoatCounter](https://www.goatcounter.com)
 (no cookies, no personal data); the dashboard is at https://hifzpath.goatcounter.com. Besides page views, the app
 sends a few anonymous events: `lesson-complete`, `review-complete`, `tajweed-check`, `opened-installed-app`
 and `language-en` / `language-es`. Recordings are sent to the tajweed server only to be checked.
