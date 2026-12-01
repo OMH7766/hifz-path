@@ -69,6 +69,8 @@ cd android && ./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debu
 ./gradlew testDebugUnitTest               # widget tests (Robolectric)
 ```
 
+For the iPhone app and widget, see **[ios/IPHONE.md](ios/IPHONE.md)** (built on a Mac with Xcode).
+
 Needs JDK 17+ and the Android SDK (platform 34, build-tools 34). In the app, sign-in is by email only for now:
 Google blocks its sign-in pop-up inside apps. The Amiri Quran font in the widget is under the SIL Open Font
 License (`android/licenses/`).
