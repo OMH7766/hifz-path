@@ -41,6 +41,10 @@ async function checkApp(browser, locale) {
   await page.route('**/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.HIFZ_CONFIG={tajweedApi:""}' }));
   await page.goto(URL); await page.waitForTimeout(800);
   ok(await page.evaluate(() => st.lang) === tag, `[${tag}] starts in the phone's language`);
+  ok(await page.isVisible('#tour'), `[${tag}] introduction tour opens on first launch`);
+  let steps = 0;
+  while (await page.isVisible('#tour') && steps < 20) { await page.click('#tour-next'); steps++; await page.waitForTimeout(120); }
+  ok(steps === 12 && await page.evaluate(() => st.tourDone), `[${tag}] tour walks through all 12 steps and is remembered`, `${steps} steps`);
   for (const v of ['review', 'library', 'progress', 'path']) { await page.click(`[data-v=${v}]`); await page.waitForTimeout(150); }
   ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `[${tag}] no sideways scrolling on a phone`);
   if (tag !== 'en') {
