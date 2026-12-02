@@ -89,14 +89,19 @@ struct AyahWidgetView: View {
     @Environment(\.widgetFamily) var family
 
     var body: some View {
-        switch family {
-        case .accessoryRectangular: lockScreenRectangular
-        case .accessoryInline: lockScreenInline
-        default: homeScreen
+        if #available(iOSApplicationExtension 16.0, *) {
+            switch family {
+            case .accessoryRectangular: lockScreenRectangular
+            case .accessoryInline: lockScreenInline
+            default: homeScreen
+            }
+        } else {
+            homeScreen
         }
     }
 
-    // Lock screen, under the clock: title, the ayah's opening words, surah and ayah
+    // Lock screen, under the clock (lock screen widgets exist from iOS 16)
+    @available(iOSApplicationExtension 16.0, *): title, the ayah's opening words, surah and ayah
     var lockScreenRectangular: some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(entry.title).font(.caption).fontWeight(.bold).widgetAccentable()
@@ -112,7 +117,8 @@ struct AyahWidgetView: View {
         .modifier(WidgetBackground(clear: true))
     }
 
-    // Lock screen, one line above the clock: "Al-Fatihah 3 · ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"
+    // Lock screen, one line above the clock (iOS 16 and later)
+    @available(iOSApplicationExtension 16.0, *): "Al-Fatihah 3 · ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"
     var lockScreenInline: some View {
         Text("\(entry.day?.shortName ?? "Hifz Path") · \(entry.day?.arabic ?? "")")
             .widgetURL(URL(string: "hifzpath://ayah"))
@@ -165,12 +171,20 @@ struct WidgetBackground: ViewModifier {
 struct HifzWidget: Widget {
     let kind = "HifzWidget"
 
+    // Home screen sizes everywhere; lock screen widgets on iOS 16 and later
+    private var families: [WidgetFamily] {
+        if #available(iOSApplicationExtension 16.0, *) {
+            return [.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline]
+        }
+        return [.systemSmall, .systemMedium, .systemLarge]
+    }
+
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: AyahProvider()) { entry in
             AyahWidgetView(entry: entry)
         }
         .configurationDisplayName("Ayah for you")
         .description("A random ayah of the day with its explanation.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
+        .supportedFamilies(families)
     }
 }
