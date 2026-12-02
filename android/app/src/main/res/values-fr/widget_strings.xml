@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_title">Verset pour vous</string>
-    <string name="widget_description">Un verset à mémoriser chaque jour, avec la raison de ce choix et son sens.</string>
+    <string name="widget_description">Un verset au hasard chaque jour, avec son explication.</string>
     <string name="widget_empty">Ouvrez Hifz Path une fois pour voir votre verset ici.</string>
     <string name="widget_empty_arabic" translatable="false">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_title">Ayah for you</string>
-    <string name="widget_description">A daily ayah to memorize, with why it was chosen and its meaning.</string>
+    <string name="widget_description">A random ayah of the day with its explanation.</string>
     <string name="widget_empty">Open Hifz Path once to see your ayah here.</string>
     <string name="widget_empty_arabic" translatable="false">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</string>
 </resources>

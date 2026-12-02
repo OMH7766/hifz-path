@@ -729,7 +729,7 @@ async function pullRemote(){
   if(!fbUser) return;
   try{
     const snap=await userDoc().get();
-    if(snap.exists&&snap.data().progress){ syncing=true; st=mergeProgress(st,snap.data().progress); save(); syncing=false; renderAll(); publishWidget() }
+    if(snap.exists&&snap.data().progress){ syncing=true; st=mergeProgress(st,snap.data().progress); save(); syncing=false; renderAll() }
     pulledFor=fbUser.uid;
     pushRemote();
   }catch(e){ syncing=false; console.warn('sync',e&&e.code) }
@@ -933,42 +933,44 @@ function applyStatic(){
 const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
 const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
-/* ---------- "ayah for you": one ayah with the reason it was chosen; shown on the path and in the home-screen widget ---------- */
-const WHY={due:'Due for review today. Reviewing it now keeps it in your memory.',
-           new:'The newest ayah you learned. Recite it once more to keep it fresh.',
-           next:'Next on your path. Start the lesson to learn it.'};
-function lessonOf(s,a){ const st_=sur(s)[5]; let c=0; for(let i=0;i<st_.length;i++) if(st_[i]<=a) c=i; return c }
-function widgetPick(){
-  const due=dueList(); if(due.length){ const [s,a]=due[0]; return {s,a,why:'due'} }
-  let best=null; for(const [k,v] of Object.entries(st.ayahs)) if(v.l&&(!best||v.l>best.l)) best={k,l:v.l};
-  if(best){ const [s,a]=best.k.split(':').map(Number); return {s,a,why:'new'} }
-  for(const id of st.track){ const starts=sur(id)[5]; for(let c=0;c<starts.length;c++) if(!st.lessons[id+':'+c]) return {s:id,a:starts[c],why:'next'} }
-  return {s:1,a:0,why:'next'};
+/* ---------- "ayah for you": a random ayah of the day with its explanation, shown only in the native apps' widgets ---------- */
+const WIDGET_DAYS=14;          // days prepared in advance, so the widget changes at midnight without opening the app
+const WIDGET_MAX_WORDS=30;     // longer ayahs do not fit a widget
+const TOTAL_AYAH=IDX.reduce((n,r)=>n+r[4],0);
+function hashStr(x){ let h=2166136261; for(let i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,16777619) } return h>>>0 }
+function ayahAt(g){ for(const r of IDX){ if(g<r[4]) return [r[0],g]; g-=r[4] } return [1,0] }
+async function randomAyahFor(day){   // random for each person and each day, and the same all day long
+  if(!st.wseed){ st.wseed=Math.random().toString(36).slice(2,10); save() }
+  let g=hashStr(st.wseed+day)%TOTAL_AYAH;
+  for(let tries=0;tries<60;tries++){
+    const [s,a]=ayahAt(g); await loadSurah(s);
+    if(words(cache[s][a][0]).length<=WIDGET_MAX_WORDS) return [s,a];
+    g=(g+1)%TOTAL_AYAH;
+  }
+  return ayahAt(g);
 }
 async function widgetData(){
-  const p=widgetPick(); await loadSurah(p.s); const v=cache[p.s][p.a], s=sur(p.s);
-  return {surah:p.s, ayah:p.a+1, why:p.why, arabic:v[0], meaning:mean(v), reason:t(WHY[p.why]), title:t('Ayah for you'),
-          name:sname(s)+' · '+t('Ayah {n}',{n:p.a+1}), short:t({due:'Review today',new:'Newest ayah',next:'Next ayah'}[p.why]),
-          shortName:sname(s)+' '+(p.a+1), button:p.why==='due'?t('Review now'):p.why==='new'?t('Practise'):t('Start'),
-          lang:st.lang, rtl:st.lang==='ar', updated:Date.now()};
+  const days=[];
+  for(let i=0;i<WIDGET_DAYS;i++){
+    const day=addDays(today(),i), [s,a]=await randomAyahFor(day), v=cache[s][a], r=sur(s);
+    days.push({date:day, surah:s, ayah:a+1, arabic:v[0], meaning:mean(v),
+               name:sname(r)+' · '+t('Ayah {n}',{n:a+1}), shortName:sname(r)+' '+(a+1)});
+  }
+  return Object.assign({title:t('Ayah for you'), lang:st.lang, rtl:st.lang==='ar', days, updated:Date.now()}, days[0]);
 }
 let lastWidget=null;
 async function publishWidget(){
+  if(!isNativeApp()) return;   // only the installed apps have widgets; the website skips this work
   try{
     const d=await widgetData(); lastWidget=d;
     try{ localStorage.setItem('hifz-widget',JSON.stringify(d)) }catch(e){}
-    const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.HifzWidget;   // the native app's home-screen widget
+    const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.HifzWidget;
     if(P) P.update({data:JSON.stringify(d)}).catch(()=>{});
     return d;
   }catch(e){ console.warn('widget',e) }
 }
-// opened from a widget (the native app calls this): go straight to the review or to the lesson of that ayah
-async function openWidgetAyah(){
-  if(L||!document.getElementById('auth').hidden) return;
-  const d=lastWidget||await widgetData(); if(!d) return;
-  show('path');
-  if(d.why==='due') startReview(); else openLesson(d.surah,lessonOf(d.surah,d.ayah-1));
-}
+// opened from a widget: just open the app
+function openWidgetAyah(){ if(!L&&document.getElementById('auth').hidden) show('path') }
 window.openWidgetAyah=openWidgetAyah;
 
 /* ---------- path ---------- */
@@ -1276,7 +1278,7 @@ document.getElementById('lx-close').onclick=()=>{
   setFoot('', `<div class="row2"><button class="btn ghost" id="stay">${t('Keep going')}</button><button class="btn bad" id="leave">${t('Leave')}</button></div>`);
   footIn.querySelector('#stay').onclick=renderEx; footIn.querySelector('#leave').onclick=closeLesson;
 };
-function closeLesson(){stopRecording(true);stopAudio();stopDictation();lx.hidden=true;document.body.style.overflow='';L=null;renderAll();publishWidget()}
+function closeLesson(){stopRecording(true);stopAudio();stopDictation();lx.hidden=true;document.body.style.overflow='';L=null;renderAll()}
 function setFoot(cls,html){foot.className='lx-foot '+cls;footIn.innerHTML=html}
 function prog(){document.getElementById('lx-prog').style.width=(L.i/L.q.length*100)+'%'}
 function ayahHTML(id,a,{hideFrom=null,blank=null,ctx=null,fill=null}={}){
@@ -1485,7 +1487,7 @@ document.addEventListener('keydown',e=>{
 });
 
 lx.hidden=true; document.body.style.overflow=''; L=null;
-applyStatic(); renderSound(); renderHeader(); renderPath(); publishWidget();
+applyStatic(); renderSound(); renderHeader(); renderPath(); setTimeout(publishWidget,1500);
 if(!st.authChoice) showAuth(); else if(!st.tourDone) setTimeout(startTour,400);
 </script>
 

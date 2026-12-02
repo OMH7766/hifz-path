@@ -38,17 +38,19 @@ public class AyahWidgetTest {
     }
 
     @Test
-    public void showsTheAyahTheAppSent() {
+    public void showsTodaysAyahFromTheDaysTheAppPrepared() {
         Context ctx = ApplicationProvider.getApplicationContext();
-        String data = "{\"title\":\"Ayah for you\",\"reason\":\"Due for review today. Reviewing it now keeps it in your memory.\","
-            + "\"arabic\":\"ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\",\"name\":\"Al-Fatihah · Ayah 3\",\"meaning\":\"The Entirely Merciful, the Especially Merciful\"}";
+        String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+        String data = "{\"title\":\"Ayah for you\",\"days\":["
+            + "{\"date\":\"2000-01-01\",\"arabic\":\"old\",\"name\":\"old\",\"meaning\":\"old\"},"
+            + "{\"date\":\"" + today + "\",\"arabic\":\"ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\",\"name\":\"Al-Fatihah · Ayah 3\",\"meaning\":\"The Entirely Merciful, the Especially Merciful\"},"
+            + "{\"date\":\"2999-01-01\",\"arabic\":\"future\",\"name\":\"future\",\"meaning\":\"future\"}]}";
         ctx.getSharedPreferences(HifzWidgetPlugin.PREFS, Context.MODE_PRIVATE).edit().putString(HifzWidgetPlugin.KEY, data).commit();
         View root = render(ctx);
-        assertEquals("Due for review today. Reviewing it now keeps it in your memory.", text(root, R.id.w_reason));
         assertEquals("ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", text(root, R.id.w_arabic));
         assertEquals("Al-Fatihah · Ayah 3", text(root, R.id.w_name));
         assertEquals("The Entirely Merciful, the Especially Merciful", text(root, R.id.w_meaning));
-        assertEquals(View.VISIBLE, root.findViewById(R.id.w_reason).getVisibility());
+        assertEquals(View.GONE, root.findViewById(R.id.w_reason).getVisibility());
     }
 
     @Test

@@ -87,10 +87,11 @@ Open Hifz Path once (choose a language, continue). Then long-press an empty spot
 left) → search **Hifz Path** → choose a size → **Add Widget**.
 
 **Lock screen:** long-press the lock screen → **Customize** → **Lock Screen** → tap the box under the clock (or the
-line above it) → choose **Hifz Path**. The box under the clock shows a label like "Review today", the ayah's
-opening words and its surah and ayah; the line above the clock shows "Review today · Al-Fatihah 3".
+line above it) → choose **Hifz Path**.
 
-Tapping a widget opens the review if the ayah is due, otherwise the lesson with that ayah.
+The widgets show a random ayah of the day with its explanation (in Arabic mode, At-Tafsir Al-Muyassar). The app
+prepares two weeks of ayahs at a time, so the widget changes at midnight even if the app is not opened. Tapping a
+widget opens the app.
 
 ## When the app changes
 

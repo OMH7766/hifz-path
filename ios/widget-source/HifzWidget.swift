@@ -1,28 +1,49 @@
 import WidgetKit
 import SwiftUI
 
-// The "Ayah for you" home-screen widget: one ayah, why it was chosen, and its meaning.
-// The app saves the ayah in a shared App Group (see App/HifzWidgetPlugin.swift); tapping the widget opens the app.
+// The "Ayah for you" widget: a random ayah of the day with its explanation, on the home screen and the lock screen.
+// The app prepares the next days in advance and saves them in a shared App Group (see App/HifzWidgetPlugin.swift),
+// so the ayah changes at midnight without opening the app. Tapping the widget opens the app.
 
 let hifzAppGroup = "group.com.hifzpath.app"
 
+struct AyahDay: Decodable {
+    let date: String?        // "2026-12-02"
+    let arabic: String?
+    let meaning: String?     // the explanation in the chosen language (At-Tafsir Al-Muyassar in Arabic)
+    let name: String?        // "Al-Fatihah · Ayah 3"
+    let shortName: String?   // "Al-Fatihah 3"
+}
+
 struct AyahData: Decodable {
     let title: String?
-    let reason: String?
-    let arabic: String?
-    let name: String?
-    let meaning: String?
-    let short: String?       // lock screen label, e.g. "Review today"
-    let shortName: String?   // lock screen surah and ayah, e.g. "Al-Fatihah 3"
     let rtl: Bool?
+    let days: [AyahDay]?
 }
 
 struct AyahEntry: TimelineEntry {
     let date: Date
-    let data: AyahData?
+    let title: String
+    let rtl: Bool
+    let day: AyahDay?
 }
 
+private let sample = AyahDay(
+    date: nil,
+    arabic: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    meaning: "In the name of Allah, the Entirely Merciful, the Especially Merciful",
+    name: "Al-Fatihah · Ayah 1",
+    shortName: "Al-Fatihah 1")
+
 struct AyahProvider: TimelineProvider {
+    private let dayFormat: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
     func load() -> AyahData? {
         guard let raw = UserDefaults(suiteName: hifzAppGroup)?.string(forKey: "widgetData"),
               let json = raw.data(using: .utf8) else { return nil }
@@ -30,31 +51,38 @@ struct AyahProvider: TimelineProvider {
     }
 
     func placeholder(in context: Context) -> AyahEntry {
-        AyahEntry(date: Date(), data: AyahData(
-            title: "Ayah for you",
-            reason: "Next on your path. Start the lesson to learn it.",
-            arabic: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
-            name: "Al-Fatihah · Ayah 1",
-            meaning: "In the name of Allah, the Entirely Merciful, the Especially Merciful",
-            short: "Next ayah",
-            shortName: "Al-Fatihah 1",
-            rtl: false))
+        AyahEntry(date: Date(), title: "Ayah for you", rtl: false, day: sample)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (AyahEntry) -> Void) {
-        completion(load().map { AyahEntry(date: Date(), data: $0) } ?? placeholder(in: context))
+        let entries = makeEntries()
+        completion(entries.last(where: { $0.date <= Date() }) ?? entries.first ?? placeholder(in: context))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<AyahEntry>) -> Void) {
-        // The app refreshes the widget whenever the ayah changes; this is only a safety refresh.
-        let entry = AyahEntry(date: Date(), data: load())
-        completion(Timeline(entries: [entry], policy: .after(Date().addingTimeInterval(6 * 3600))))
+        completion(Timeline(entries: makeEntries(), policy: .atEnd))
+    }
+
+    /// One entry per prepared day, starting at that day's midnight; today's starts now.
+    private func makeEntries() -> [AyahEntry] {
+        guard let data = load(), let days = data.days, !days.isEmpty else {
+            return [AyahEntry(date: Date(), title: "Ayah for you", rtl: false, day: nil)]
+        }
+        let title = data.title ?? "Ayah for you"
+        let rtl = data.rtl ?? false
+        let startOfToday = Calendar.current.startOfDay(for: Date())
+        var entries: [AyahEntry] = []
+        for day in days {
+            guard let s = day.date, let d = dayFormat.date(from: s) else { continue }
+            if d < startOfToday { continue }
+            entries.append(AyahEntry(date: d == startOfToday ? Date() : d, title: title, rtl: rtl, day: day))
+        }
+        if entries.isEmpty, let last = days.last {   // all prepared days are past: keep the last one until the app is opened
+            entries.append(AyahEntry(date: Date(), title: title, rtl: rtl, day: last))
+        }
+        return entries
     }
 }
-
-private let gold = Color(UIColor { $0.userInterfaceStyle == .dark
-    ? UIColor(red: 0.90, green: 0.71, blue: 0.36, alpha: 1)
-    : UIColor(red: 0.69, green: 0.48, blue: 0.07, alpha: 1) })
 
 struct AyahWidgetView: View {
     var entry: AyahEntry
@@ -68,42 +96,37 @@ struct AyahWidgetView: View {
         }
     }
 
-    // Lock screen, under the clock: label, the ayah's opening words, surah and ayah
+    // Lock screen, under the clock: title, the ayah's opening words, surah and ayah
     var lockScreenRectangular: some View {
-        let d = entry.data
-        return VStack(alignment: .leading, spacing: 1) {
-            Text(d?.short ?? "Ayah for you").font(.caption).fontWeight(.bold).widgetAccentable()
-            Text(d?.arabic ?? "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ")
+        VStack(alignment: .leading, spacing: 1) {
+            Text(entry.title).font(.caption).fontWeight(.bold).widgetAccentable()
+            Text(entry.day?.arabic ?? sample.arabic!)
                 .font(.custom("Amiri Quran", size: 15))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .environment(\.layoutDirection, .rightToLeft)
-            Text(d?.shortName ?? "Hifz Path").font(.caption2).foregroundColor(.secondary)
+            Text(entry.day?.shortName ?? "Hifz Path").font(.caption2).foregroundColor(.secondary)
         }
-        .environment(\.layoutDirection, (d?.rtl ?? false) ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, entry.rtl ? .rightToLeft : .leftToRight)
         .widgetURL(URL(string: "hifzpath://ayah"))
         .modifier(WidgetBackground(clear: true))
     }
 
-    // Lock screen, one line above the clock: "Review today · Al-Fatihah 3"
+    // Lock screen, one line above the clock: "Al-Fatihah 3 · ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"
     var lockScreenInline: some View {
-        let d = entry.data
-        return Text("\(d?.short ?? "Hifz Path") · \(d?.shortName ?? "")")
+        Text("\(entry.day?.shortName ?? "Hifz Path") · \(entry.day?.arabic ?? "")")
             .widgetURL(URL(string: "hifzpath://ayah"))
             .modifier(WidgetBackground(clear: true))
     }
 
-    // Home screen
+    // Home screen: title, the ayah, surah and ayah, and the explanation
     var homeScreen: some View {
-        let d = entry.data
+        let d = entry.day
         return VStack(alignment: .leading, spacing: 4) {
-            Text(d?.title ?? "Ayah for you")
+            Text(entry.title)
                 .font(.caption2).fontWeight(.bold).textCase(.uppercase)
                 .foregroundColor(.secondary)
-            if let reason = d?.reason, !reason.isEmpty, family != .systemSmall {
-                Text(reason).font(.caption).fontWeight(.semibold).foregroundColor(gold).lineLimit(2)
-            }
-            Text(d?.arabic ?? "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ")
+            Text(d?.arabic ?? sample.arabic!)
                 // Amiri Quran if it was added to the widget (see ios/IPHONE.md); otherwise the system Arabic font
                 .font(.custom("Amiri Quran", size: family == .systemSmall ? 17 : 22))
                 .multilineTextAlignment(.center)
@@ -117,10 +140,10 @@ struct AyahWidgetView: View {
             if family != .systemSmall {
                 Text(d?.meaning ?? "Open Hifz Path once to see your ayah here.")
                     .font(.footnote)
-                    .lineLimit(family == .systemLarge ? 8 : 2)
+                    .lineLimit(family == .systemLarge ? 10 : 3)
             }
         }
-        .environment(\.layoutDirection, (d?.rtl ?? false) ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, entry.rtl ? .rightToLeft : .leftToRight)
         .widgetURL(URL(string: "hifzpath://ayah"))
         .modifier(WidgetBackground())
     }
@@ -147,7 +170,7 @@ struct HifzWidget: Widget {
             AyahWidgetView(entry: entry)
         }
         .configurationDisplayName("Ayah for you")
-        .description("A daily ayah to memorize, with why it was chosen and its meaning.")
+        .description("A random ayah of the day with its explanation.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
