@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="description" content="Memorize the Quran in short daily lessons, with recitation audio and AI tajweed feedback. Free, no ads.">
 <meta name="theme-color" content="#2742A8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -277,6 +277,9 @@ select{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px 
 .brand{white-space:nowrap}
 @media (max-width:359px){.brand svg{display:none}}
 @media (max-width:420px){.top .wrap{gap:6px}.brand{font-size:15px;gap:6px}.chip{padding:5px 8px}.ayah{font-size:26px}.opts.words{grid-template-columns:1fr 1fr}.unit-head .uname{font-size:22px}.srow{grid-template-columns:minmax(0,1fr) 80px 40px}}
+/* iPhone: no automatic zoom. Text boxes under 16px make iOS zoom in on tap; quick double taps zoom too */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
 [dir="rtl"] body{font-family:var(--f-ui),"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
 [dir="rtl"] .switch::after{left:auto;right:3px}
 [dir="rtl"] .switch[aria-checked="true"]::after{right:21px}
