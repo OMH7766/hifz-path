@@ -52,7 +52,11 @@ Always open **App.xcworkspace** (white icon), not App.xcodeproj.
 3. Replace the widget code Xcode generated with the Hifz Path widget. In Terminal (from the `hifz-path` folder):
    ```
    cp ios/widget-source/HifzWidget.swift ios/App/HifzWidget/HifzWidget.swift
+   cp ios/widget-source/HifzWidgetBundle.swift ios/App/HifzWidget/HifzWidgetBundle.swift
    ```
+   Then in Xcode's sidebar, open the **HifzWidget** folder and delete any of these extra sample files Xcode
+   created (right-click → **Delete** → **Move to Trash**): **HifzWidgetControl.swift**, **AppIntent.swift**,
+   **HifzWidgetLiveActivity.swift**. They need iOS 18 and are not used.
 4. Under TARGETS click **HifzWidgetExtension** → **General** → **Minimum Deployments**: set **iOS** to **16.0**
    (or lower than the iOS version on your iPhone).
 5. Still on **HifzWidgetExtension**, open **Signing & Capabilities** and choose the same **Team** as in step 3.
