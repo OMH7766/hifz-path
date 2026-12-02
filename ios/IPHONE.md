@@ -86,6 +86,12 @@ Do this for **both** targets, **App** and **HifzWidgetExtension**:
 Open Hifz Path once (choose a language, continue). Then long-press an empty spot on the home screen → **+** (top
 left) → search **Hifz Path** → choose a size → **Add Widget**.
 
+**Lock screen:** long-press the lock screen → **Customize** → **Lock Screen** → tap the box under the clock (or the
+line above it) → choose **Hifz Path**. The box under the clock shows a label like "Review today", the ayah's
+opening words and its surah and ayah; the line above the clock shows "Review today · Al-Fatihah 3".
+
+Tapping a widget opens the review if the ayah is due, otherwise the lesson with that ayah.
+
 ## When the app changes
 
 After pulling new changes (`git pull`), run `npx cap sync ios` again, then **▶ Run** in Xcode.

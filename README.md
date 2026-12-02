@@ -57,8 +57,8 @@ To run the tajweed server locally, see `server/README.md`, then put `http://loca
 
 ## Android app and home-screen widget
 
-`android/` is a Capacitor project that wraps the web app in `docs/` and adds an **"Ayah for you" home-screen
-widget**: one ayah (due for review, else the newest learned, else the next on the path), why it was chosen, and its
+`android/` and `ios/` are Capacitor projects that wrap the web app in `docs/` and add an **"Ayah for you"
+widget** (home screen on Android; home screen and lock screen on iPhone): one ayah (due for review, else the newest learned, else the next on the path), why it was chosen, and its
 meaning. The web app sends it to the widget through the `HifzWidget` plugin
 (`android/app/src/main/java/com/hifzpath/app/`); tapping the widget opens the app on that ayah.
 

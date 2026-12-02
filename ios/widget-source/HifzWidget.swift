@@ -12,6 +12,8 @@ struct AyahData: Decodable {
     let arabic: String?
     let name: String?
     let meaning: String?
+    let short: String?       // lock screen label, e.g. "Review today"
+    let shortName: String?   // lock screen surah and ayah, e.g. "Al-Fatihah 3"
     let rtl: Bool?
 }
 
@@ -34,6 +36,8 @@ struct AyahProvider: TimelineProvider {
             arabic: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
             name: "Al-Fatihah · Ayah 1",
             meaning: "In the name of Allah, the Entirely Merciful, the Especially Merciful",
+            short: "Next ayah",
+            shortName: "Al-Fatihah 1",
             rtl: false))
     }
 
@@ -57,8 +61,42 @@ struct AyahWidgetView: View {
     @Environment(\.widgetFamily) var family
 
     var body: some View {
+        switch family {
+        case .accessoryRectangular: lockScreenRectangular
+        case .accessoryInline: lockScreenInline
+        default: homeScreen
+        }
+    }
+
+    // Lock screen, under the clock: label, the ayah's opening words, surah and ayah
+    var lockScreenRectangular: some View {
         let d = entry.data
-        VStack(alignment: .leading, spacing: 4) {
+        return VStack(alignment: .leading, spacing: 1) {
+            Text(d?.short ?? "Ayah for you").font(.caption).fontWeight(.bold).widgetAccentable()
+            Text(d?.arabic ?? "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ")
+                .font(.custom("Amiri Quran", size: 15))
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .environment(\.layoutDirection, .rightToLeft)
+            Text(d?.shortName ?? "Hifz Path").font(.caption2).foregroundColor(.secondary)
+        }
+        .environment(\.layoutDirection, (d?.rtl ?? false) ? .rightToLeft : .leftToRight)
+        .widgetURL(URL(string: "hifzpath://ayah"))
+        .modifier(WidgetBackground(clear: true))
+    }
+
+    // Lock screen, one line above the clock: "Review today · Al-Fatihah 3"
+    var lockScreenInline: some View {
+        let d = entry.data
+        return Text("\(d?.short ?? "Hifz Path") · \(d?.shortName ?? "")")
+            .widgetURL(URL(string: "hifzpath://ayah"))
+            .modifier(WidgetBackground(clear: true))
+    }
+
+    // Home screen
+    var homeScreen: some View {
+        let d = entry.data
+        return VStack(alignment: .leading, spacing: 4) {
             Text(d?.title ?? "Ayah for you")
                 .font(.caption2).fontWeight(.bold).textCase(.uppercase)
                 .foregroundColor(.secondary)
@@ -89,9 +127,12 @@ struct AyahWidgetView: View {
 }
 
 struct WidgetBackground: ViewModifier {
+    var clear = false   // lock screen widgets have no background of their own
     func body(content: Content) -> some View {
         if #available(iOSApplicationExtension 17.0, *) {
-            content.containerBackground(for: .widget) { Color(UIColor.systemBackground) }
+            content.containerBackground(for: .widget) { clear ? Color.clear : Color(UIColor.systemBackground) }
+        } else if clear {
+            content
         } else {
             content.padding().background(Color(UIColor.systemBackground))
         }
@@ -107,6 +148,6 @@ struct HifzWidget: Widget {
         }
         .configurationDisplayName("Ayah for you")
         .description("A daily ayah to memorize, with why it was chosen and its meaning.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
