@@ -100,8 +100,8 @@ struct AyahWidgetView: View {
         }
     }
 
-    // Lock screen, under the clock (lock screen widgets exist from iOS 16)
-    @available(iOSApplicationExtension 16.0, *): title, the ayah's opening words, surah and ayah
+    // Lock screen, under the clock: title, the ayah's opening words, surah and ayah (iOS 16 and later)
+    @available(iOSApplicationExtension 16.0, *)
     var lockScreenRectangular: some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(entry.title).font(.caption).fontWeight(.bold).widgetAccentable()
@@ -117,8 +117,8 @@ struct AyahWidgetView: View {
         .modifier(WidgetBackground(clear: true))
     }
 
-    // Lock screen, one line above the clock (iOS 16 and later)
-    @available(iOSApplicationExtension 16.0, *): "Al-Fatihah 3 · ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ"
+    // Lock screen, one line above the clock: "Al-Fatihah 3 · ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" (iOS 16 and later)
+    @available(iOSApplicationExtension 16.0, *)
     var lockScreenInline: some View {
         Text("\(entry.day?.shortName ?? "Hifz Path") · \(entry.day?.arabic ?? "")")
             .widgetURL(URL(string: "hifzpath://ayah"))
